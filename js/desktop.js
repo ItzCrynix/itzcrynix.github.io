@@ -75,7 +75,7 @@ function aplicaTema(tema) {
 }
 
 function papelDeParede(nivel, cor) {
-  const c = Object.assign(document.createElement('canvas'), {width: 320, height: 240}), ctx = c.getContext('2d');
+  const c = Object.assign(document.createElement('canvas'), {width: 320, height: 216}), ctx = c.getContext('2d'); // sem as 3 linhas do placar
   ctx.globalAlpha = .35;
   pintaTela(ctx, TELAS[nivel].map(v => v % 128 < 13 ? v : 0), cor); // abaixo de 13 é parede
   return c.toDataURL();
