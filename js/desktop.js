@@ -3,6 +3,7 @@ import {TELAS} from './telas.js';
 import {brainfuck} from './brainfuck.js';
 import {montaCemChance} from './cem-chance.js';
 import {montaBlockDestroyer} from './block-destroyer.js';
+import {montaMascote} from './mascote.js';
 
 const $ = id => document.getElementById(id);
 const mesa = $('mesa');
@@ -112,18 +113,16 @@ $('calc-operacoes').onclick = e => {
 };
 
 // ---- mascote e relógio ----
-const DICAS = [
+montaMascote($('dica'), $('fala'), $('fala-leitor'), [
+  'Os programas ficam no menu Iniciar.',
   'No 100 Chance, bater na parede também gasta passo.',
   'Morrer faz parte. As alavancas continuam puxadas.',
   'Suba uma escada no labirinto e veja o sistema mudar de cor.',
-  'Os programas ficam no menu Iniciar.',
   'Troque a cor do sistema em aparência.',
   'Escreva seu próprio programa no brainfuck.',
   'As janelas arrastam pela barra de título.',
   'A lixeira guarda projetos de 2021.',
-];
-let dica = 0;
-$('dica').onclick = () => $('fala').textContent = DICAS[dica++ % DICAS.length];
+]);
 
 const acertaRelogio = () => $('relogio').textContent = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
 acertaRelogio();

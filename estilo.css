@@ -72,10 +72,20 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #abertas button { white-space: nowrap; }
 #relogio { align-self: center; padding: 0 6px; }
 
-#mascote { position: absolute; right: 16px; bottom: 12px; display: flex; align-items: flex-end; gap: 10px; }
-#mascote p { max-width: 230px; padding: 8px 10px; }
-#mascote button { padding: 8px; background: #000; border: 3px solid #fff; }
-#mascote canvas { width: 56px; height: 56px; }
+#mascote { position: absolute; right: 20px; bottom: 6px; display: flex; align-items: flex-end; gap: 12px; }
+#fala { max-width: 230px; min-height: 43px; margin-bottom: 34px; padding: 8px 10px; }
+#fala :last-child { visibility: hidden; }
+#dica { padding: 0; border: 0; background: none; }
+#dica canvas { width: 80px; height: 80px; transform-origin: bottom; animation: respira 1.8s ease-in-out infinite; }
+#dica[data-humor=feliz] canvas { animation: quica .45s ease-in-out infinite; }
+#dica[data-humor=falando] canvas { animation: quica .36s ease-in-out infinite; }
+#dica[data-humor=bravo] canvas { animation: treme .12s linear infinite; }
+#dica[data-humor=dormindo] canvas { animation-duration: 4s; }
+@keyframes respira { 50% { transform: scale(1.04, .95); } }
+@keyframes quica { 50% { transform: translateY(-5px) scale(.97, 1.04); } }
+@keyframes treme { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { #dica canvas { animation: none !important; } }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* por último, para valer sobre o fundo de cada botão */
 @media (hover: hover) {

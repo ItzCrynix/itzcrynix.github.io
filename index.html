@@ -13,8 +13,9 @@
 <main id="mesa">
   <div id="icones"></div>
   <aside id="mascote">
-    <p class="caixa" id="fala" aria-live="polite">Clica em mim para uma dica.</p>
-    <button id="dica" aria-label="Pedir uma dica à caveira"><canvas data-icone="caveira" width="8" height="8"></canvas></button>
+    <p class="caixa" id="fala" aria-hidden="true"><span></span><span></span></p>
+    <p class="so-leitor" id="fala-leitor" aria-live="polite"></p>
+    <button id="dica" aria-label="Pedir uma dica à caveira"><canvas width="16" height="16"></canvas></button>
   </aside>
 
   <dialog class="janela" id="leia-me" data-icone="doc" data-pos="140,16" open><div class="corpo">
