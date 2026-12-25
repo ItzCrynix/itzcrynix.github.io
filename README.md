@@ -27,6 +27,7 @@ node teste.mjs
 - `js/sprites.js`: glifos 8x8 e cores do processador do ICMC
 - `js/telas.js`: telas do 100 Chance, extraídas do assembly
 - `js/som.js`: efeitos sonoros sintetizados com Web Audio
+- `js/fundo.js`: labirinto do papel de parede e as fagulhas que andam nele
 - `js/areia.js`: o ouro que cai na mesa
 - `js/musica.js`: player de fundo; a lista de músicas fica no começo do arquivo
 - os outros arquivos em `js/`: um por programa
