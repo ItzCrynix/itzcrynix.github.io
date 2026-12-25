@@ -76,9 +76,9 @@ function aplicaTema(tema) {
   document.body.dataset.tema = tema;
   const cor = getComputedStyle(document.body).getPropertyValue('--titulo');
   for (const c of document.querySelectorAll('canvas[data-icone]')) {
-    const ctx = c.getContext('2d'), nome = c.dataset.icone;
+    const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, 8, 8);
-    pintaSprite(ctx, ICONES[nome], 0, 0, nome === 'caveira' ? '#fff' : tema === 'laranja' ? '#ffb45c' : cor);
+    pintaSprite(ctx, ICONES[c.dataset.icone], 0, 0, tema === 'laranja' ? '#ffb45c' : cor);
   }
   mesa.style.backgroundImage = tema === 'laranja' ? '' : `url(${papelDeParede(tema, cor)})`;
 }
