@@ -1,5 +1,6 @@
 import {ICONES, pintaSprite, pintaTela} from './sprites.js';
 import {TELAS} from './telas.js';
+import {brainfuck} from './brainfuck.js';
 
 const $ = id => document.getElementById(id);
 const mesa = $('mesa'), mortis = $('mortis');
@@ -82,9 +83,24 @@ function papelDeParede(nivel, cor) {
 }
 $('temas').onclick = e => e.target.value && aplicaTema(e.target.value);
 
+// ---- brainfuck e calculadora ----
+const tenta = f => { try { return f(); } catch (e) { return 'Erro: ' + e.message; } };
+
+$('bf-executar').onclick = () => $('bf-saida').value = tenta(() => brainfuck($('bf-fonte').value, $('bf-entrada').value) || '(sem saída)');
+
+const OPERACOES = {soma: (a, b) => a + b, igual: (a, b) => a === b, maior: (a, b) => a > b, menor: (a, b) => a < b};
+$('calc-operacoes').onclick = e => {
+  const opera = OPERACOES[e.target.value];
+  if (!opera) return;
+  const numeros = [$('calc-a').value.trim(), $('calc-b').value.trim()];
+  const r = numeros.every(n => /^-?\d+$/.test(n)) ? opera(...numeros.map(BigInt)) : 'Use só números inteiros.';
+  $('calc-saida').value = r === true ? 'verdadeiro' : r === false ? 'falso' : r;
+};
+
 // ---- mascote, relógio e desligar ----
 const DICAS = [
   'Troque a cor do sistema em aparência.',
+  'Escreva seu próprio programa no brainfuck.',
   'As janelas arrastam pela barra de título.',
   'A lixeira guarda projetos de 2021.',
 ];
