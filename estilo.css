@@ -53,6 +53,10 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 
 #cem-chance { width: 360px; } /* 320 de canvas + 40 de moldura */
 #labirinto { width: 100%; }
+#quadra { width: 100%; image-rendering: auto; touch-action: none; }
+#block-destroyer { width: 460px; }
+#dificuldades button { padding: 0; border: 2px solid var(--sombra); background: #000; }
+#dificuldades img { display: block; }
 .controles { display: none; grid-template-columns: repeat(3, 64px); justify-content: center; gap: 4px; }
 .controles button { height: 48px; border: 2px solid var(--sombra); background: var(--papel); touch-action: manipulation; }
 @media (pointer: coarse) { .controles { display: grid; } }
