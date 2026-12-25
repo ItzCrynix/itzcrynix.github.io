@@ -40,11 +40,11 @@ export function tick(p) {
     b.vx = b.x < p.x + RAQUETE.largura / 2 ? -sorteia() : sorteia();
   }
 
-  const batido = p.blocos.find(k => toca(b, k.x, k.y, k.l, k.a));
-  if (!batido) return;
+  const i = p.blocos.findIndex(k => toca(b, k.x, k.y, k.l, k.a));
+  if (i < 0) return;
+  const [batido] = p.blocos.splice(i, 1);
   if (b.y >= batido.y && b.y <= batido.y + batido.a) b.vx = -b.vx;
   else b.vy = -b.vy;
-  p.blocos.splice(p.blocos.indexOf(batido), 1);
   if (!p.blocos.length) p.fim = 'venceu';
 }
 

@@ -64,9 +64,10 @@ function anda(j, destino) {
 }
 
 function pinta(ctx, j) {
-  const celulas = j.tela === 'lab' ? [...j.mapa.slice(0, 1080), ...TELAS.baseScreen.slice(1080)] : [...TELAS[j.tela]];
+  const noLabirinto = j.tela === 'lab';
+  const celulas = noLabirinto ? [...j.mapa.slice(0, 1080), ...TELAS.baseScreen.slice(1080)] : [...TELAS[j.tela]];
   const escreve = (pos, n) => [...String(n)].forEach((d, i) => celulas[pos + i] = d.charCodeAt());
-  if (j.tela === 'lab') {
+  if (noLabirinto) {
     escreve(1128, j.passos);
     escreve(1140, j.nivel);
     escreve(1150, j.pontos);
@@ -74,9 +75,8 @@ function pinta(ctx, j) {
   } else if (j.tela.startsWith('market')) escreve(487, j.grana);
   else if (j.tela.startsWith('end')) escreve(73, j.pontos);
 
-  if (j.tela === 'lab') celulas[j.pos] = 0;
   pintaTela(ctx, celulas);
-  if (j.tela === 'lab') pintaSprite(ctx, glifo(30 + j.passos % 2), j.pos % 40 * 8, (j.pos / 40 | 0) * 8, '#fff');
+  if (noLabirinto) pintaSprite(ctx, glifo(30 + j.passos % 2), j.pos % 40 * 8, (j.pos / 40 | 0) * 8, '#fff');
 }
 
 const SETAS = {arrowup: 'w', arrowdown: 's', arrowleft: 'a', arrowright: 'd'};
