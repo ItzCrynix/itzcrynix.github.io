@@ -31,4 +31,4 @@ node teste.mjs
 - `js/musica.js`: player de fundo; a lista de músicas fica no começo do arquivo
 - os outros arquivos em `js/`: um por programa
 
-As fontes VT323 e Tiny5 usam a licença SIL OFL, incluída em `fontes/`.
+A fonte VT323 usa a licença SIL OFL, incluída em `fontes/`. A NoitaPixel é do jogo Noita, © 2020 Nolla Games, copiada da [wiki da comunidade](https://noita.wiki.gg/wiki/Modding:_Useful_Tools).
