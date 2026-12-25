@@ -33,7 +33,7 @@ canvas { display: block; image-rendering: pixelated; }
   background: var(--bolas) 0 0/112px 112px, var(--bolas) 56px 56px/112px 112px;
 }
 
-#icones { position: absolute; inset: 14px auto 14px 14px; display: flex; flex-flow: column wrap; align-content: flex-start; gap: 6px; }
+#icones { position: absolute; left: 14px; top: 14px; }
 #icones button { width: 112px; padding: 3px 0; border: 0; background: none; line-height: 1; font-size: 18px; }
 #icones canvas { width: 40px; height: 40px; margin: 0 auto 4px; padding: 4px; box-sizing: content-box; background: #000; }
 #icones span { padding: 1px 5px; background: var(--papel); }
@@ -63,6 +63,11 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 @media (min-width: 1200px) and (min-height: 760px) { #cem-chance { width: 680px; } }
 
 #barra { position: fixed; inset: auto 0 0; z-index: 9999; display: flex; gap: 6px; height: 42px; padding: 3px 6px; border-width: 3px 0 0; }
+#iniciar { display: flex; align-items: center; gap: 8px; }
+#iniciar canvas { width: 24px; height: 24px; background: #000; }
+#menu { position: fixed; inset: auto auto 42px 0; width: 240px; max-height: calc(100% - 42px); padding: 5px; color: inherit; box-shadow: 6px -6px 0 #0007; }
+#menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 4px 6px; border: 0; background: none; text-align: left; }
+#menu canvas { width: 32px; height: 32px; padding: 4px; background: #000; }
 #abertas { flex: 1; display: flex; gap: 6px; overflow: auto; }
 #abertas button { white-space: nowrap; }
 #relogio { align-self: center; padding: 0 6px; }
@@ -72,14 +77,6 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #mascote button { padding: 8px; background: #000; border: 3px solid #fff; }
 #mascote canvas { width: 56px; height: 56px; }
 
-#mortis { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: #000; }
-#mortis canvas { width: 100%; height: 100%; object-fit: contain; }
-
-@media (max-height: 800px) {
-  #icones { gap: 2px; }
-  #icones button { padding: 2px 0; font-size: 16px; }
-  #icones canvas { width: 24px; height: 24px; margin-bottom: 1px; }
-}
 @media (max-width: 560px) {
   .janela { inset: 0 !important; width: auto !important; max-width: none; height: 100%; }
 }

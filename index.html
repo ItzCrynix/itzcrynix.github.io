@@ -11,7 +11,7 @@
 </head>
 <body data-tema="lab1">
 <main id="mesa">
-  <nav id="icones" aria-label="Programas"></nav>
+  <div id="icones"></div>
   <aside id="mascote">
     <p class="caixa" id="fala" aria-live="polite">Clica em mim para uma dica.</p>
     <button id="dica" aria-label="Pedir uma dica à caveira"><canvas data-icone="caveira" width="8" height="8"></canvas></button>
@@ -22,14 +22,13 @@
     <p>Desenvolvo back-end, estudo Sistemas de Informação na USP e já trabalhei com Go no iFood.</p>
     <p>Este sistema tem uma regra: todo programa aqui é um projeto meu, e roda de verdade.</p>
     <div class="linha">
-      <button class="botao" data-abre="cem-chance">Jogar 100 Chance</button>
       <button class="botao" data-abre="projetos">Ver projetos</button>
       <button class="botao" data-abre="contato">Falar comigo</button>
     </div>
     <noscript>O desktop precisa de JavaScript. Meus projetos estão em <a href="https://github.com/ItzCrynix">github.com/ItzCrynix</a>.</noscript>
   </div></dialog>
 
-  <dialog class="janela" id="cem-chance" data-icone="caveira" data-pos="510,24" open><div class="corpo">
+  <dialog class="janela" id="cem-chance" data-icone="caveira" data-pos="510,24"><div class="corpo">
     <canvas id="labirinto" width="320" height="240" tabindex="0" role="img" aria-label="Jogo 100 Chance. Ande com WASD ou setas, e use 0 para continuar."></canvas>
     <div class="controles" id="labirinto-controles">
       <button value="1">1</button><button value="w" aria-label="Cima">▲</button><button value="2">2</button>
@@ -129,11 +128,11 @@
 </main>
 
 <footer id="barra" class="caixa">
-  <button class="botao" id="desligar">Desligar</button>
+  <button class="botao" id="iniciar" popovertarget="menu"><canvas data-icone="labirinto" width="8" height="8"></canvas>Iniciar</button>
   <div id="abertas"></div>
   <time id="relogio"></time>
 </footer>
 
-<dialog id="mortis" aria-label="Sistema desligado. Aperte 0 ou clique para voltar."><canvas width="320" height="240"></canvas></dialog>
+<nav id="menu" class="caixa" popover aria-label="Programas"></nav>
 </body>
 </html>
