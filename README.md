@@ -26,6 +26,8 @@ node teste.mjs
 - `js/mascote.js`: sprites e animações da caveira
 - `js/sprites.js`: glifos 8x8 e cores do processador do ICMC
 - `js/telas.js`: telas do 100 Chance, extraídas do assembly
+- `js/som.js`: efeitos sonoros sintetizados com Web Audio
+- `js/areia.js`: o ouro que cai na mesa
 - os outros arquivos em `js/`: um por programa
 
 As fontes VT323 e Tiny5 usam a licença SIL OFL, incluída em `fontes/`.

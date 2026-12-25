@@ -1,6 +1,7 @@
 // Port do 100 Chance. As regras seguem semchance.asm, inclusive o custo de bater na parede.
 import {TELAS} from './telas.js';
 import {glifo, pintaSprite, pintaTela} from './sprites.js';
+import {som} from './som.js';
 
 const NASCE = [, 82, 997, 562, 517]; // posição inicial em cada nível
 const DIRECAO = {w: -40, s: 40, a: -1, d: 1};
@@ -79,15 +80,25 @@ function pinta(ctx, j) {
   if (noLabirinto) pintaSprite(ctx, glifo(30 + j.passos % 2), j.pos % 40 * 8, (j.pos / 40 | 0) * 8, '#fff');
 }
 
+function toca(antes, j) {
+  if (j.tela !== antes.tela) (j.tela === 'deathScreen' ? som.morre : j.tela.startsWith('end') ? som.vence : som.abre)();
+  else if (j.nivel !== antes.nivel) som.vence();
+  else if (j.grana !== antes.grana) som.ouro();
+  else if (j.mapa !== antes.mapa) som.puxa(); // só alavanca e escada trocam o mapa inteiro
+  else if (j.pos !== antes.pos) som.anda();
+  else if (j.passos !== antes.passos) som.bate();
+}
+
 const SETAS = {arrowup: 'w', arrowdown: 's', arrowleft: 'a', arrowright: 'd'};
 
 export function montaCemChance(canvas, controles, aoMudarNivel) {
   const j = novoJogo(), ctx = canvas.getContext('2d');
   const aperta = k => {
-    const nivel = j.nivel;
+    const antes = {...j};
     tecla(j, k);
     pinta(ctx, j);
-    if (j.nivel !== nivel) aoMudarNivel(j.nivel);
+    toca(antes, j);
+    if (j.nivel !== antes.nivel) aoMudarNivel(j.nivel);
   };
   canvas.onkeydown = e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
