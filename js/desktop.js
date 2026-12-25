@@ -1,0 +1,106 @@
+import {ICONES, pintaSprite, pintaTela} from './sprites.js';
+import {TELAS} from './telas.js';
+
+const $ = id => document.getElementById(id);
+const mesa = $('mesa'), mortis = $('mortis');
+const janelas = [...document.querySelectorAll('.janela')];
+
+// ---- janelas ----
+let topo = 1;
+const foca = j => j.style.zIndex = ++topo;
+
+function move(j, x, y) {
+  j.style.left = Math.max(0, Math.min(x, mesa.clientWidth - j.offsetWidth)) + 'px';
+  j.style.top = Math.max(0, Math.min(y, mesa.clientHeight - j.offsetHeight)) + 'px';
+}
+
+function abre(j) {
+  if (!j.open) {
+    j.show();
+    move(j, ...j.dataset.pos.split(','));
+  }
+  foca(j);
+  j.querySelector('canvas')?.focus();
+  atualizaBarra();
+}
+
+function atualizaBarra() {
+  $('abertas').replaceChildren(...janelas.filter(j => j.open).map(j => {
+    const b = document.createElement('button');
+    b.className = 'botao';
+    b.textContent = j.id;
+    b.onclick = () => abre(j);
+    return b;
+  }));
+}
+
+function arrasta(e) {
+  if (e.target !== e.currentTarget) return; // clique no botão de fechar
+  const barra = e.currentTarget, j = barra.parentElement;
+  const dx = e.clientX - j.offsetLeft, dy = e.clientY - j.offsetTop;
+  barra.setPointerCapture(e.pointerId);
+  barra.onpointermove = m => move(j, m.clientX - dx, m.clientY - dy);
+  barra.onlostpointercapture = () => barra.onpointermove = null;
+}
+
+for (const j of janelas) {
+  j.ariaLabel = j.id;
+  j.insertAdjacentHTML('afterbegin', `<header>${j.id}<button aria-label="Fechar ${j.id}">x</button></header>`);
+  const barra = j.firstElementChild;
+  barra.onpointerdown = arrasta;
+  barra.lastElementChild.onclick = () => j.close();
+  j.onclose = atualizaBarra;
+  j.addEventListener('pointerdown', () => foca(j));
+
+  const icone = document.createElement('button');
+  icone.innerHTML = `<canvas data-icone="${j.dataset.icone}" width="8" height="8"></canvas><span>${j.id}</span>`;
+  icone.onclick = () => abre(j);
+  $('icones').append(icone);
+}
+for (const b of document.querySelectorAll('[data-abre]')) b.onclick = () => abre($(b.dataset.abre));
+
+const reposiciona = () => janelas.filter(j => j.open).forEach(j => move(j, j.offsetLeft, j.offsetTop));
+addEventListener('resize', reposiciona);
+
+// ---- aparência ----
+function aplicaTema(tema) {
+  document.body.dataset.tema = tema;
+  const cor = getComputedStyle(document.body).getPropertyValue('--titulo');
+  for (const c of document.querySelectorAll('canvas[data-icone]')) {
+    const ctx = c.getContext('2d'), nome = c.dataset.icone;
+    ctx.clearRect(0, 0, 8, 8);
+    pintaSprite(ctx, ICONES[nome], 0, 0, nome === 'caveira' ? '#fff' : tema === 'laranja' ? '#ffb45c' : cor);
+  }
+  mesa.style.backgroundImage = tema === 'laranja' ? '' : `url(${papelDeParede(tema, cor)})`;
+}
+
+function papelDeParede(nivel, cor) {
+  const c = Object.assign(document.createElement('canvas'), {width: 320, height: 216}), ctx = c.getContext('2d'); // sem as 3 linhas do placar
+  ctx.globalAlpha = .35;
+  pintaTela(ctx, TELAS[nivel].map(v => v % 128 < 13 ? v : 0), cor); // abaixo de 13 é parede
+  return c.toDataURL();
+}
+$('temas').onclick = e => e.target.value && aplicaTema(e.target.value);
+
+// ---- mascote, relógio e desligar ----
+const DICAS = [
+  'Troque a cor do sistema em aparência.',
+  'As janelas arrastam pela barra de título.',
+  'A lixeira guarda projetos de 2021.',
+];
+let dica = 0;
+$('dica').onclick = () => $('fala').textContent = DICAS[dica++ % DICAS.length];
+
+const acertaRelogio = () => $('relogio').textContent = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+acertaRelogio();
+setInterval(acertaRelogio, 5000);
+
+pintaTela(mortis.firstElementChild.getContext('2d'), TELAS.deathScreen);
+$('desligar').onclick = () => mortis.showModal();
+mortis.onclick = () => mortis.close();
+mortis.onkeydown = e => e.key === '0' && mortis.close();
+
+// ---- início ----
+aplicaTema('lab1');
+for (const j of janelas) if (j.open) move(j, ...j.dataset.pos.split(','));
+atualizaBarra();

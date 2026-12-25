@@ -1,0 +1,71 @@
+@font-face { font-family: VT323; src: url(fontes/VT323.woff2); font-display: swap; }
+@font-face { font-family: "Pixelify Sans"; src: url(fontes/PixelifySans.woff2); font-weight: 400 700; font-display: swap; }
+
+/* Labirinto: cada nível do 100 Chance é um tema */
+body {
+  --papel: #0a0a0a; --tela: #0a0a0a; --tinta: #fff; --claro: #fff; --sombra: #fff;
+  --titulo: #32cd32; --titulo-tinta: #000; --link: var(--titulo); --fundo: #000;
+}
+[data-tema=lab2] { --titulo: #a9a9a9; }
+[data-tema=lab3] { --titulo: #fff; }
+[data-tema=lab4] { --titulo: #ff4a3d; }
+[data-tema=laranja] {
+  --papel: #e3dfc9; --tela: #fffef6; --tinta: #1b1712; --claro: #f8f5e4; --sombra: #8d8767;
+  --titulo: #1d4d3c; --titulo-tinta: #fff; --link: #0b4a9c; --fundo: #d5762c;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font: 20px/1.15 VT323, monospace; color: var(--tinta); background: var(--fundo); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--link); }
+canvas { display: block; image-rendering: pixelated; }
+:focus-visible { outline: 3px solid #ffd21f; outline-offset: 1px; }
+
+.caixa, .botao, .janela { background: var(--papel); border: 3px solid; border-color: var(--claro) var(--sombra) var(--sombra) var(--claro); }
+.botao { padding: 3px 12px; }
+.botao:active { border-color: var(--sombra) var(--claro) var(--claro) var(--sombra); }
+
+#mesa { position: fixed; inset: 0 0 42px; background: #000 0 0/960px 648px; image-rendering: pixelated; }
+[data-tema=laranja] #mesa {
+  --bolas: radial-gradient(circle, #e58f3c 0 28%, #7a2f1d 29% 38%, transparent 39%);
+  background: var(--bolas) 0 0/112px 112px, var(--bolas) 56px 56px/112px 112px;
+}
+
+#icones { position: absolute; inset: 14px auto 14px 14px; display: flex; flex-flow: column wrap; align-content: flex-start; gap: 6px; }
+#icones button { width: 112px; padding: 3px 0; border: 0; background: none; line-height: 1; font-size: 18px; }
+#icones canvas { width: 40px; height: 40px; margin: 0 auto 4px; padding: 4px; box-sizing: content-box; background: #000; }
+#icones span { padding: 1px 5px; background: var(--papel); }
+
+.janela { position: absolute; inset: auto; width: 340px; max-width: 100%; max-height: 100%; padding: 0; color: inherit; box-shadow: 6px 6px 0 #0007; }
+.janela[open] { display: flex; flex-direction: column; }
+.janela header { display: flex; justify-content: space-between; align-items: center; padding: 3px 4px 3px 9px; background: var(--titulo); color: var(--titulo-tinta); font: 18px "Pixelify Sans"; cursor: move; touch-action: none; user-select: none; }
+.janela header button { width: 28px; height: 26px; padding: 0; line-height: 1; border: 2px solid; background: var(--papel); color: var(--tinta); }
+.corpo { display: grid; gap: 10px; margin: 5px; padding: 12px; overflow: auto; background: var(--tela); }
+h1, h2 { font: 700 27px/1.1 "Pixelify Sans"; }
+.linha { display: flex; flex-wrap: wrap; gap: 8px; }
+.lista { display: grid; gap: 9px; padding: 0; list-style: none; }
+.lista small { display: block; font-size: 18px; }
+
+#barra { position: fixed; inset: auto 0 0; z-index: 9999; display: flex; gap: 6px; height: 42px; padding: 3px 6px; border-width: 3px 0 0; }
+#abertas { flex: 1; display: flex; gap: 6px; overflow: auto; }
+#abertas button { white-space: nowrap; }
+#relogio { align-self: center; padding: 0 6px; }
+
+#mascote { position: absolute; right: 16px; bottom: 12px; display: flex; align-items: flex-end; gap: 10px; }
+#mascote p { max-width: 230px; padding: 8px 10px; }
+#mascote button { padding: 8px; background: #000; border: 3px solid #fff; }
+#mascote canvas { width: 56px; height: 56px; }
+
+#mortis { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: #000; }
+#mortis canvas { width: 100%; height: 100%; object-fit: contain; }
+
+@media (max-height: 800px) {
+  #icones { gap: 2px; }
+  #icones button { padding: 2px 0; font-size: 16px; }
+  #icones canvas { width: 24px; height: 24px; margin-bottom: 1px; }
+}
+@media (max-width: 560px) {
+  .janela { inset: 0 !important; width: auto; max-width: none; height: 100%; }
+}
