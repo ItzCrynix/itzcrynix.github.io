@@ -86,7 +86,7 @@ export function montaMascote(botao, balao, leitor, dicas) {
     cliques = [...cliques.filter(t => agora - t < 2500), agora];
     if (cliques.length > 4) {
       fica('bravo', 2500);
-      diz('Ei! Para de me cutucar!');
+      diz('Você irritou os deuses!');
       return;
     }
     fica('surpreso', 300);

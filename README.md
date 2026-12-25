@@ -28,4 +28,4 @@ node teste.mjs
 - `js/telas.js`: telas do 100 Chance, extraídas do assembly
 - os outros arquivos em `js/`: um por programa
 
-As fontes VT323 e Pixelify Sans usam a licença SIL OFL, incluída em `fontes/`.
+As fontes VT323 e Tiny5 usam a licença SIL OFL, incluída em `fontes/`.

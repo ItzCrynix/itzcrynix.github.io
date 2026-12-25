@@ -4,6 +4,7 @@ import {brainfuck} from './brainfuck.js';
 import {montaCemChance} from './cem-chance.js';
 import {montaBlockDestroyer} from './block-destroyer.js';
 import {montaMascote} from './mascote.js';
+import {montaAreia} from './areia.js';
 
 const $ = id => document.getElementById(id);
 const mesa = $('mesa');
@@ -112,7 +113,9 @@ $('calc-operacoes').onclick = e => {
   $('calc-saida').value = r === true ? 'verdadeiro' : r === false ? 'falso' : r;
 };
 
-// ---- mascote e relógio ----
+// ---- areia, mascote e relógio ----
+montaAreia($('areia'), mesa);
+
 montaMascote($('dica'), $('fala'), $('fala-leitor'), [
   'Os programas ficam no menu Iniciar.',
   'No 100 Chance, bater na parede também gasta passo.',
@@ -120,6 +123,7 @@ montaMascote($('dica'), $('fala'), $('fala-leitor'), [
   'Suba uma escada no labirinto e veja o sistema mudar de cor.',
   'Troque a cor do sistema em aparência.',
   'Escreva seu próprio programa no brainfuck.',
+  'Clique na mesa e segure. É ouro de verdade.',
   'As janelas arrastam pela barra de título.',
   'A lixeira guarda projetos de 2021.',
 ]);
