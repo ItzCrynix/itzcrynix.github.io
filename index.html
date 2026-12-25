@@ -28,6 +28,41 @@
     <noscript>O desktop precisa de JavaScript. Meus projetos estão em <a href="https://github.com/ItzCrynix">github.com/ItzCrynix</a>.</noscript>
   </div></dialog>
 
+  <dialog class="janela" id="brainfuck" data-icone="brainfuck" data-pos="170,60"><div class="corpo">
+    <label for="bf-fonte">programa.bf</label>
+    <textarea id="bf-fonte" rows="6" spellcheck="false">++++++++++[>++++++++++&lt;-]>
++++++++++++.
+------.
+-------------------------------------------------------------.
+------------.
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.
+++++++++.
+-------.
+----------.
++++++++++++.
+------------------------------------------------------------------------------.
+</textarea>
+    <label for="bf-entrada">Entrada, para o comando vírgula</label>
+    <input id="bf-entrada" autocomplete="off">
+    <div><button class="botao" id="bf-executar">Executar</button></div>
+    <output id="bf-saida"></output>
+    <p>Refeito em JavaScript a partir do <a href="https://github.com/ItzCrynix/my-brainfuck-interpreter">original em C</a>.</p>
+  </div></dialog>
+
+  <dialog class="janela" id="astronômica" data-icone="calculadora" data-pos="200,80"><div class="corpo">
+    <h2>Números astronômicos</h2>
+    <input id="calc-a" aria-label="Primeiro número" inputmode="numeric" autocomplete="off" value="299792458000000000000000000000000">
+    <input id="calc-b" aria-label="Segundo número" inputmode="numeric" autocomplete="off" value="86400000000000000000000000000001">
+    <div class="linha" id="calc-operacoes">
+      <button class="botao" value="soma">soma</button>
+      <button class="botao" value="igual">igual</button>
+      <button class="botao" value="maior">maior</button>
+      <button class="botao" value="menor">menor</button>
+    </div>
+    <output id="calc-saida"></output>
+    <p>No <a href="https://github.com/ItzCrynix/Numeros-Astronomicos">original em C</a>, eu fiz a soma e as comparações na mão. Aqui o JavaScript já traz o BigInt pronto.</p>
+  </div></dialog>
+
   <dialog class="janela" id="projetos" data-icone="pasta" data-pos="230,40"><div class="corpo">
     <h2>Projetos</h2>
     <ul class="lista">
