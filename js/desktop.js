@@ -83,14 +83,24 @@ addEventListener('resize', () => janelas.filter(j => j.open).forEach(j => move(j
 // ---- aparência ----
 const pintaFundo = montaFundo($('fundo'));
 
+let corIcones, quadro = 0;
+function pintaIcones() {
+  for (const c of document.querySelectorAll('canvas[data-icone]')) {
+    const ctx = c.getContext('2d'), quadros = ICONES[c.dataset.icone];
+    ctx.clearRect(0, 0, 8, 8);
+    pintaSprite(ctx, quadros[quadro % quadros.length], 0, 0, corIcones);
+  }
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+  quadro++;
+  pintaIcones();
+}, 500);
+
 function aplicaTema(tema) {
   document.body.dataset.tema = tema;
   const cor = getComputedStyle(document.body).getPropertyValue('--titulo');
-  for (const c of document.querySelectorAll('canvas[data-icone]')) {
-    const ctx = c.getContext('2d');
-    ctx.clearRect(0, 0, 8, 8);
-    pintaSprite(ctx, ICONES[c.dataset.icone], 0, 0, tema === 'laranja' ? '#ffb45c' : cor);
-  }
+  corIcones = tema === 'laranja' ? '#ffb45c' : cor;
+  pintaIcones();
   if (tema !== 'laranja') pintaFundo(TELAS[tema], cor);
 }
 

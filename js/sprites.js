@@ -6,18 +6,19 @@ const CORES = ['#fff', '#a52a2a', '#008000', '#808000', '#4040c0', '#800080', '#
 
 export const glifo = c => CHARMAP.slice(c * 16, c * 16 + 16);
 
+// Cada ícone é uma lista de quadros, que o desktop troca a cada meio segundo.
 export const ICONES = {
-  caveira: glifo(30),
-  labirinto: 'ff017d455d417f00',
-  doc: '7e427a427242427e',
-  pasta: '00e09f818181ff00',
-  carta: '00ffc3a59981ff00',
-  tema: '3c7edb9ff17e3c00',
-  lixo: '183cff7e6a6a6a7e',
-  brainfuck: '0024428142240000',
-  calculadora: '7e427e566a567e00',
-  bloco: 'eeeebbbb00181800',
-  nota: '3f3f21212167e742',
+  caveira: ['7ec3a5a581ff2424', '7ec381a581ff2424'],
+  labirinto: ['ff017d455d417f00', '017d4555555d417f', '00fe82baa2be80ff', 'fe82baaaaaa2be80'],
+  doc: ['7e427a427242427e', '7e4242424242427e', '7e427a424242427e'],
+  pasta: ['00e09f818181ff00', '3ce4bfa58181ff00'],
+  carta: ['00ffc3a59981ff00', '183c66ff8181ff00'],
+  tema: ['3c7edb9ff17e3c00', '3c76bff9df7a3c00'],
+  lixo: ['183cff7e6a6a6a7e', '3cff007e6a6a6a7e'],
+  brainfuck: ['0024428142240000', '0042810081420000'],
+  calculadora: ['7e427e566a567e00', '7e427e6a566a7e00'],
+  bloco: ['eeeebbbb00181800', 'eeeebbbb00303000', 'eeeebbbb00181800', 'eeeebbbb000c0c00'],
+  nota: ['3f3f21212167e742', '003f3f212167e742'],
 };
 
 export function pintaSprite(ctx, hex, x, y, cor) {
