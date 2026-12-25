@@ -5,7 +5,7 @@ import {montaCemChance} from './cem-chance.js';
 import {montaBlockDestroyer} from './block-destroyer.js';
 
 const $ = id => document.getElementById(id);
-const mesa = $('mesa'), mortis = $('mortis');
+const mesa = $('mesa');
 const janelas = [...document.querySelectorAll('.janela')];
 
 // ---- janelas ----
@@ -46,6 +46,13 @@ function arrasta(e) {
   barra.onlostpointercapture = () => barra.onpointermove = null;
 }
 
+function atalho(j) {
+  const b = document.createElement('button');
+  b.innerHTML = `<canvas data-icone="${j.dataset.icone}" width="8" height="8"></canvas><span>${j.id}</span>`;
+  b.onclick = () => abre(j);
+  return b;
+}
+
 for (const j of janelas) {
   j.ariaLabel = j.id;
   j.insertAdjacentHTML('afterbegin', `<header>${j.id}<button aria-label="Fechar ${j.id}">x</button></header>`);
@@ -55,11 +62,10 @@ for (const j of janelas) {
   j.onclose = atualizaBarra;
   j.addEventListener('pointerdown', () => foca(j));
 
-  const icone = document.createElement('button');
-  icone.innerHTML = `<canvas data-icone="${j.dataset.icone}" width="8" height="8"></canvas><span>${j.id}</span>`;
-  icone.onclick = () => abre(j);
-  $('icones').append(icone);
+  $('menu').append(atalho(j));
 }
+$('icones').append(atalho($('leia-me')));
+$('menu').onclick = () => $('menu').hidePopover();
 for (const b of document.querySelectorAll('[data-abre]')) b.onclick = () => abre($(b.dataset.abre));
 
 addEventListener('resize', () => janelas.filter(j => j.open).forEach(j => move(j, j.offsetLeft, j.offsetTop)));
@@ -105,11 +111,12 @@ $('calc-operacoes').onclick = e => {
   $('calc-saida').value = r === true ? 'verdadeiro' : r === false ? 'falso' : r;
 };
 
-// ---- mascote, relógio e desligar ----
+// ---- mascote e relógio ----
 const DICAS = [
   'No 100 Chance, bater na parede também gasta passo.',
   'Morrer faz parte. As alavancas continuam puxadas.',
   'Suba uma escada no labirinto e veja o sistema mudar de cor.',
+  'Os programas ficam no menu Iniciar.',
   'Troque a cor do sistema em aparência.',
   'Escreva seu próprio programa no brainfuck.',
   'As janelas arrastam pela barra de título.',
@@ -122,13 +129,7 @@ const acertaRelogio = () => $('relogio').textContent = new Date().toLocaleTimeSt
 acertaRelogio();
 setInterval(acertaRelogio, 5000);
 
-pintaTela(mortis.firstElementChild.getContext('2d'), TELAS.deathScreen);
-$('desligar').onclick = () => mortis.showModal();
-mortis.onclick = () => mortis.close();
-mortis.onkeydown = e => e.key === '0' && mortis.close();
-
 // ---- início ----
-if (matchMedia('(max-width: 560px)').matches) $('cem-chance').close(); // no celular, só cabe uma janela
 aplicaTema('lab1');
 for (const j of janelas) if (j.open) move(j, ...j.dataset.pos.split(','));
 atualizaBarra();

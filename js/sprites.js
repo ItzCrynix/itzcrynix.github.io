@@ -8,6 +8,7 @@ export const glifo = c => CHARMAP.slice(c * 16, c * 16 + 16);
 
 export const ICONES = {
   caveira: glifo(30),
+  labirinto: 'ff017d455d417f00',
   doc: '7e427a427242427e',
   pasta: '00e09f818181ff00',
   carta: '00ffc3a59981ff00',
