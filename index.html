@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CainanOS</title>
+<meta name="description" content="Portfólio de Cainan Schiavolin, desenvolvedor back-end. Um sistema operacional em que cada programa é um projeto.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="js/desktop.js"></script>
+</head>
+<body data-tema="lab1">
+<main id="mesa">
+  <nav id="icones" aria-label="Programas"></nav>
+  <aside id="mascote">
+    <p class="caixa" id="fala" aria-live="polite">Clica em mim para uma dica.</p>
+    <button id="dica" aria-label="Pedir uma dica à caveira"><canvas data-icone="caveira" width="8" height="8"></canvas></button>
+  </aside>
+
+  <dialog class="janela" id="leia-me" data-icone="doc" data-pos="140,16" open><div class="corpo">
+    <h1>Oi, eu sou o Cainan.</h1>
+    <p>Desenvolvo back-end, estudo Sistemas de Informação na USP e já trabalhei com Go no iFood.</p>
+    <p>Este sistema tem uma regra: todo programa aqui é um projeto meu, e roda de verdade.</p>
+    <div class="linha">
+      <button class="botao" data-abre="projetos">Ver projetos</button>
+      <button class="botao" data-abre="contato">Falar comigo</button>
+    </div>
+    <noscript>O desktop precisa de JavaScript. Meus projetos estão em <a href="https://github.com/ItzCrynix">github.com/ItzCrynix</a>.</noscript>
+  </div></dialog>
+
+  <dialog class="janela" id="projetos" data-icone="pasta" data-pos="230,40"><div class="corpo">
+    <h2>Projetos</h2>
+    <ul class="lista">
+      <li><a href="https://github.com/ItzCrynix/url-shortener">url-shortener</a><small>Go. API que encurta links, com arquitetura hexagonal.</small></li>
+      <li><a href="https://github.com/ItzCrynix/metro-registry-manager">metro-registry-manager</a><small>C. Registros do metrô de São Paulo em arquivos binários, com <a href="https://github.com/kawancosta1">Kawan Costa</a>.</small></li>
+      <li><a href="https://github.com/ItzCrynix/CBZ-to-PDF-converter">CBZ-to-PDF-converter</a><small>Python. Transforma mangá em CBZ em PDF.</small></li>
+      <li><a href="https://github.com/ItzCrynix/Ecoar-Pragas">Ecoar-Pragas</a><small>TypeScript. Site feito com Vite e Tailwind.</small></li>
+      <li><a href="https://github.com/ItzCrynix/Coupon-Api">Coupon-Api</a><small>Java. API de cupons em Spring Boot.</small></li>
+      <li><a href="https://github.com/ItzCrynix/Benchmark-Search-Methods">Benchmark-Search-Methods</a><small>C e R. Compara o tempo de três buscas.</small></li>
+    </ul>
+  </div></dialog>
+
+  <dialog class="janela" id="contato" data-icone="carta" data-pos="260,90"><div class="corpo">
+    <h2>Contato</h2>
+    <ul class="lista">
+      <li><a href="mailto:clschiavolin@gmail.com">clschiavolin@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/cainan-loyola-schiavolin-535898236">LinkedIn</a></li>
+      <li><a href="https://github.com/ItzCrynix">GitHub</a></li>
+    </ul>
+    <p>Tem um site? Leve meu botão:</p>
+    <img src="img/botao.png" width="88" height="31" alt="CainanOS">
+  </div></dialog>
+
+  <dialog class="janela" id="aparência" data-icone="tema" data-pos="250,120"><div class="corpo" id="temas">
+    <h2>Aparência</h2>
+    <button class="botao" value="lab1">Labirinto, nível 1</button>
+    <button class="botao" value="lab2">Labirinto, nível 2</button>
+    <button class="botao" value="lab3">Labirinto, nível 3</button>
+    <button class="botao" value="lab4">Labirinto, nível 4</button>
+    <button class="botao" value="laranja">Laranja</button>
+  </div></dialog>
+
+  <dialog class="janela" id="lixeira" data-icone="lixo" data-pos="240,140"><div class="corpo">
+    <h2>Projetos antigos que eu não apaguei</h2>
+    <ul class="lista">
+      <li><a href="https://github.com/ItzCrynix/Hashing-Types">Hashing-Types</a><small>C#, 2021. Três algoritmos de hashing, com interface visual.</small></li>
+      <li><a href="https://github.com/ItzCrynix/Jogo-Javascript">O Plantador de Árvores</a><small>JavaScript, 2022. Plante antes que o ogro destrua tudo.</small></li>
+      <li><a href="https://github.com/ItzCrynix/TCC">TCC</a><small>C#, 2022. Trabalho de conclusão de curso.</small></li>
+    </ul>
+  </div></dialog>
+</main>
+
+<footer id="barra" class="caixa">
+  <button class="botao" id="desligar">Desligar</button>
+  <div id="abertas"></div>
+  <time id="relogio"></time>
+</footer>
+
+<dialog id="mortis" aria-label="Sistema desligado. Aperte 0 ou clique para voltar."><canvas width="320" height="240"></canvas></dialog>
+</body>
+</html>
