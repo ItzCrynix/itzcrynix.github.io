@@ -1,6 +1,7 @@
 import {ICONES, pintaSprite, pintaTela} from './sprites.js';
 import {TELAS} from './telas.js';
 import {brainfuck} from './brainfuck.js';
+import {montaCemChance} from './cem-chance.js';
 
 const $ = id => document.getElementById(id);
 const mesa = $('mesa'), mortis = $('mortis');
@@ -83,6 +84,11 @@ function papelDeParede(nivel, cor) {
 }
 $('temas').onclick = e => e.target.value && aplicaTema(e.target.value);
 
+// ---- 100 Chance ----
+montaCemChance($('labirinto'), $('labirinto-controles'), nivel => {
+  if (document.body.dataset.tema !== 'laranja') aplicaTema('lab' + nivel); // o sistema muda de cor junto com o nível
+});
+
 // ---- brainfuck e calculadora ----
 const tenta = f => { try { return f(); } catch (e) { return 'Erro: ' + e.message; } };
 
@@ -99,6 +105,9 @@ $('calc-operacoes').onclick = e => {
 
 // ---- mascote, relógio e desligar ----
 const DICAS = [
+  'No 100 Chance, bater na parede também gasta passo.',
+  'Morrer faz parte. As alavancas continuam puxadas.',
+  'Suba uma escada no labirinto e veja o sistema mudar de cor.',
   'Troque a cor do sistema em aparência.',
   'Escreva seu próprio programa no brainfuck.',
   'As janelas arrastam pela barra de título.',
@@ -117,6 +126,7 @@ mortis.onclick = () => mortis.close();
 mortis.onkeydown = e => e.key === '0' && mortis.close();
 
 // ---- início ----
+if (matchMedia('(max-width: 560px)').matches) $('cem-chance').close(); // no celular, só cabe uma janela
 aplicaTema('lab1');
 for (const j of janelas) if (j.open) move(j, ...j.dataset.pos.split(','));
 atualizaBarra();
