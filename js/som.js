@@ -3,7 +3,7 @@ let audio, saida, mudo = false;
 
 function liga() {
   audio = new AudioContext();
-  saida = new GainNode(audio, {gain: 0.22});
+  saida = new GainNode(audio, {gain: 0.6});
   const tamanho = audio.sampleRate * 1.3;
   const eco = new AudioBuffer({length: tamanho, sampleRate: audio.sampleRate, numberOfChannels: 2});
   for (const canal of [0, 1]) {
