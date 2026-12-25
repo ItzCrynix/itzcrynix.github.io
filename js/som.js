@@ -1,5 +1,6 @@
 // Efeitos sintetizados na hora, sem arquivos de áudio. O eco de caverna é o toque de Noita.
-let audio, saida, mudo = false;
+export let mudo = false;
+let audio, saida;
 
 function liga() {
   audio = new AudioContext();

@@ -28,6 +28,7 @@ node teste.mjs
 - `js/telas.js`: telas do 100 Chance, extraídas do assembly
 - `js/som.js`: efeitos sonoros sintetizados com Web Audio
 - `js/areia.js`: o ouro que cai na mesa
+- `js/musica.js`: player de fundo; a lista de músicas fica no começo do arquivo
 - os outros arquivos em `js/`: um por programa
 
 As fontes VT323 e Tiny5 usam a licença SIL OFL, incluída em `fontes/`.

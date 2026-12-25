@@ -56,6 +56,10 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #labirinto { width: 100%; }
 #quadra { width: 100%; image-rendering: auto; touch-action: none; }
 #block-destroyer { width: 460px; }
+#video { width: 100%; min-height: 200px; aspect-ratio: 16/9; border: 0; background: #000; }
+#faixas { display: grid; gap: 4px; max-height: 136px; overflow: auto; }
+#faixas button { text-align: left; }
+#faixas [aria-current=true] { background: var(--titulo); color: var(--titulo-tinta); }
 #dificuldades button { padding: 5px; border: 2px solid var(--sombra); background: #000; }
 #dificuldades img { display: block; }
 .controles { display: none; grid-template-columns: repeat(3, 64px); justify-content: center; gap: 4px; }

@@ -17,6 +17,7 @@ export const ICONES = {
   brainfuck: '0024428142240000',
   calculadora: '7e427e566a567e00',
   bloco: 'eeeebbbb00181800',
+  nota: '3f3f21212167e742',
 };
 
 export function pintaSprite(ctx, hex, x, y, cor) {

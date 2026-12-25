@@ -6,6 +6,7 @@ import {montaBlockDestroyer} from './block-destroyer.js';
 import {montaMascote} from './mascote.js';
 import {montaAreia} from './areia.js';
 import {montaSom, som} from './som.js';
+import {montaMusica} from './musica.js';
 
 const $ = id => document.getElementById(id);
 const mesa = $('mesa');
@@ -127,8 +128,9 @@ $('calc-operacoes').onclick = e => {
   $('calc-saida').value = r === true ? 'verdadeiro' : r === false ? 'falso' : r;
 };
 
-// ---- som, areia, mascote e relógio ----
+// ---- som, música, areia, mascote e relógio ----
 montaSom($('som'));
+montaMusica($('música'), $('video'), $('faixas'), $('som'));
 montaAreia($('areia'), mesa);
 
 montaMascote($('dica'), $('fala'), $('fala-leitor'), [
@@ -149,5 +151,6 @@ setInterval(acertaRelogio, 5000);
 
 // ---- início ----
 aplicaTema('lab1');
+if (innerWidth >= 960 && localStorage.musica !== 'fechada') $('música').open = true; // em tela menor ela cobriria o leia-me
 for (const j of janelas) if (j.open) move(j, ...j.dataset.pos.split(','));
 atualizaBarra();
