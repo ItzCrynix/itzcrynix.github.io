@@ -22,7 +22,8 @@ node teste.mjs
 
 - `index.html`: as janelas e seus textos
 - `estilo.css`: visual e temas
-- `js/desktop.js`: janelas, temas, mascote e barra de tarefas
+- `js/desktop.js`: janelas, temas, menu Iniciar e barra de tarefas
+- `js/mascote.js`: sprites e animações da caveira
 - `js/sprites.js`: glifos 8x8 e cores do processador do ICMC
 - `js/telas.js`: telas do 100 Chance, extraídas do assembly
 - os outros arquivos em `js/`: um por programa
