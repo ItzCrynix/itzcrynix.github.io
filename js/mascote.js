@@ -7,20 +7,16 @@ const CORPO = [
   ...Array(6).fill('##____________##'),
   '################',
   '################',
-];
-const PERNAS = [
-  ['    ##    ##    ', '    ##    ##    ', '    ##    ##    ', '    ##    ##    '],
-  ['    ##    ##    ', '    ##    ##    ', '    ##      ##  ', '    ##      ##  '],
+  ...Array(4).fill('    ##    ##    '),
 ];
 // Rostos de 10x6, encaixados a partir da linha 3 da cabeça
 const ROSTOS = {
   normal: ['#________#', '_##____##_', '_##____##_', '_##____##_', '_##____##_', '__________'],
   piscando: ['#________#', '__________', '__________', '_##____##_', '__________', '__________'],
-  falando: ['#________#', '_##____##_', '_##____##_', '__________', '___####___', '___####___'],
-  feliz: ['#________#', '__#____#__', '_#_#__#_#_', '__________', '__#____#__', '___####___'],
-  surpreso: ['#________#', '###____###', '#_#____#_#', '###____###', '__________', '____##____'],
-  bravo: ['#________#', '##______##', '_###__###_', '_rr____rr_', '__________', '__######__'],
-  dormindo: ['#________#', '__________', '__________', '###____###', '__________', '____##____'],
+  feliz: ['#________#', '__________', '_##____##_', '#__#__#__#', '#__#__#__#', '__________'],
+  surpreso: ['#________#', '###____###', '#_#____#_#', '#_#____#_#', '###____###', '__________'],
+  bravo: ['#________#', '##______##', '_###__###_', '_rrr__rrr_', '__rr__rr__', '__________'],
+  dormindo: ['#________#', '__________', '__________', '__________', '###____###', '__________'],
 };
 const CORES = {'#': '#fff', r: '#f00', _: '#000'};
 
@@ -45,16 +41,15 @@ export function montaMascote(botao, balao, leitor, dicas) {
   }
 
   function rosto() {
-    if (humor === 'normal' && ditas < texto.length) return quadro % 4 < 2 ? 'falando' : 'normal';
     if (humor === 'normal' && quadro % 30 === 0) return 'piscando';
     return humor;
   }
 
   function pinta() {
     const r = ROSTOS[rosto()];
-    const cabeca = CORPO.map((l, y) => y > 2 && y < 9 ? l.slice(0, 3) + r[y - 3] + l.slice(13) : l);
+    const linhas = CORPO.map((l, y) => y > 2 && y < 9 ? l.slice(0, 3) + r[y - 3] + l.slice(13) : l);
     ctx.clearRect(0, 0, 16, 16);
-    [...cabeca, ...PERNAS[humor === 'dormindo' ? 0 : (quadro >> 2) % 2]].forEach((l, y) => [...l].forEach((c, x) => {
+    linhas.forEach((l, y) => [...l].forEach((c, x) => {
       if (!CORES[c]) return;
       ctx.fillStyle = CORES[c];
       ctx.fillRect(x, y, 1, 1);
