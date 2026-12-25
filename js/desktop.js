@@ -1,9 +1,10 @@
-import {ICONES, pintaSprite, pintaTela} from './sprites.js';
+import {ICONES, pintaSprite} from './sprites.js';
 import {TELAS} from './telas.js';
 import {brainfuck} from './brainfuck.js';
 import {montaCemChance} from './cem-chance.js';
 import {montaBlockDestroyer} from './block-destroyer.js';
 import {montaMascote} from './mascote.js';
+import {montaFundo} from './fundo.js';
 import {montaAreia} from './areia.js';
 import {montaSom, som} from './som.js';
 import {montaMusica} from './musica.js';
@@ -80,6 +81,8 @@ for (const b of document.querySelectorAll('[data-abre]')) b.onclick = () => abre
 addEventListener('resize', () => janelas.filter(j => j.open).forEach(j => move(j, j.offsetLeft, j.offsetTop)));
 
 // ---- aparência ----
+const pintaFundo = montaFundo($('fundo'));
+
 function aplicaTema(tema) {
   document.body.dataset.tema = tema;
   const cor = getComputedStyle(document.body).getPropertyValue('--titulo');
@@ -88,15 +91,9 @@ function aplicaTema(tema) {
     ctx.clearRect(0, 0, 8, 8);
     pintaSprite(ctx, ICONES[c.dataset.icone], 0, 0, tema === 'laranja' ? '#ffb45c' : cor);
   }
-  mesa.style.backgroundImage = tema === 'laranja' ? '' : `url(${papelDeParede(tema, cor)})`;
+  if (tema !== 'laranja') pintaFundo(TELAS[tema], cor);
 }
 
-function papelDeParede(nivel, cor) {
-  const c = Object.assign(document.createElement('canvas'), {width: 320, height: 216}), ctx = c.getContext('2d'); // sem as 3 linhas do placar
-  ctx.globalAlpha = .35;
-  pintaTela(ctx, TELAS[nivel].map(v => v % 128 < 13 ? v : 0), cor); // abaixo de 13 é parede
-  return c.toDataURL();
-}
 $('temas').onclick = e => {
   if (!e.target.value) return;
   aplicaTema(e.target.value);
