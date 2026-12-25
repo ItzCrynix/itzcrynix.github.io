@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {brainfuck} from './js/brainfuck.js';
 import {novoJogo, tecla} from './js/cem-chance.js';
 import {novaPartida, tick} from './js/block-destroyer.js';
+import {novaAreia} from './js/areia.js';
 
 // brainfuck
 assert.equal(brainfuck('++++++[>++++++++<-]>.+.+.'), '012');
@@ -75,6 +76,21 @@ for (const dificuldade of [0, 1, 2]) {
   };
   assert.equal(joga(true), 'venceu');
   assert.equal(joga(false), 'perdeu');
+}
+
+// areia: cai, empilha sem sobrepor e para
+{
+  const areia = novaAreia(20, 30, 100);
+  for (let i = 0; i < 150; i++) {
+    areia.poe(10, 0);
+    areia.passo();
+  }
+  let passos = 0;
+  while (areia.passo()) assert.ok(++passos < 1000, 'a areia não para');
+  const {graos} = areia;
+  assert.equal(graos.length, 100); // o excesso sai pelos grãos mais antigos
+  assert.equal(new Set(graos.map(g => g.x + ',' + g.y)).size, 100);
+  assert.ok(graos.every(g => g.x >= 0 && g.x < 20 && g.y >= 0 && g.y < 30));
 }
 
 console.log('tudo certo');
