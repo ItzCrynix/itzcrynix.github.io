@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {brainfuck} from './js/brainfuck.js';
 import {novoJogo, tecla} from './js/cem-chance.js';
+import {novaPartida, tick} from './js/block-destroyer.js';
 
 // brainfuck
 assert.equal(brainfuck('++++++[>++++++++<-]>.+.+.'), '012');
@@ -60,5 +61,20 @@ function zera(comDinamite) {
 }
 assert.equal(zera(false).tela, 'end1');
 assert.equal(zera(true).tela, 'end2');
+
+// Block Destroyer: raquete parada no canto perde, raquete que segue a bola vence
+for (const dificuldade of [0, 1, 2]) {
+  const joga = segue => {
+    const p = novaPartida(dificuldade);
+    for (let i = 0; !p.fim; i++) {
+      assert.ok(i < 5e6, 'partida sem fim');
+      p.x = segue ? p.bola.x - 96 : p.bola.x > 320 ? 0 : 448;
+      tick(p);
+    }
+    return p.fim;
+  };
+  assert.equal(joga(true), 'venceu');
+  assert.equal(joga(false), 'perdeu');
+}
 
 console.log('tudo certo');
