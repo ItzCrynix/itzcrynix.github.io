@@ -55,7 +55,7 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #labirinto { width: 100%; }
 #quadra { width: 100%; image-rendering: auto; touch-action: none; }
 #block-destroyer { width: 460px; }
-#dificuldades button { padding: 0; border: 2px solid var(--sombra); background: #000; }
+#dificuldades button { padding: 5px; border: 2px solid var(--sombra); background: #000; }
 #dificuldades img { display: block; }
 .controles { display: none; grid-template-columns: repeat(3, 64px); justify-content: center; gap: 4px; }
 .controles button { height: 48px; border: 2px solid var(--sombra); background: var(--papel); touch-action: manipulation; }
@@ -76,6 +76,14 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #mascote p { max-width: 230px; padding: 8px 10px; }
 #mascote button { padding: 8px; background: #000; border: 3px solid #fff; }
 #mascote canvas { width: 56px; height: 56px; }
+
+/* por último, para valer sobre o fundo de cada botão */
+@media (hover: hover) {
+  button:not(#dica):hover, #icones button:hover span { background: var(--titulo); color: var(--titulo-tinta); }
+  #icones button:hover { background: none; }
+}
+button:not(#dica):active, #icones button:active span { background: #ffd21f; color: #000; }
+#icones button:active { background: none; }
 
 @media (max-width: 560px) {
   .janela { inset: 0 !important; width: auto !important; max-width: none; height: 100%; }
