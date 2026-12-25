@@ -130,7 +130,7 @@ $('calc-operacoes').onclick = e => {
 
 // ---- som, música, areia, mascote e relógio ----
 montaSom($('som'));
-montaMusica($('música'), $('video'), $('faixas'), $('som'));
+montaMusica($('tocador'), $('faixas'), $('som'));
 montaAreia($('areia'), mesa);
 
 montaMascote($('dica'), $('fala'), $('fala-leitor'), [
@@ -141,6 +141,7 @@ montaMascote($('dica'), $('fala'), $('fala-leitor'), [
   'Troque a cor do sistema em aparência.',
   'Escreva seu próprio programa no brainfuck.',
   'Clique na mesa e segure. É ouro de verdade.',
+  'As músicas ficam no menu Iniciar.',
   'As janelas arrastam pela barra de título.',
   'A lixeira guarda projetos de 2021.',
 ]);
@@ -151,6 +152,5 @@ setInterval(acertaRelogio, 5000);
 
 // ---- início ----
 aplicaTema('lab1');
-if (innerWidth >= 960 && localStorage.musica !== 'fechada') $('música').open = true; // em tela menor ela cobriria o leia-me
 for (const j of janelas) if (j.open) move(j, ...j.dataset.pos.split(','));
 atualizaBarra();

@@ -42,7 +42,7 @@ canvas { display: block; image-rendering: pixelated; }
 .janela { position: absolute; inset: auto; width: 400px; max-width: 100%; max-height: 100%; padding: 0; color: inherit; box-shadow: 6px 6px 0 #0007; }
 .janela[open] { display: flex; flex-direction: column; }
 .janela header { display: flex; justify-content: space-between; align-items: center; padding: 3px 4px 3px 9px; background: var(--titulo); color: var(--titulo-tinta); cursor: move; touch-action: none; user-select: none; }
-.janela header button { width: 28px; height: 26px; padding: 0; line-height: 1; border: 2px solid; background: var(--papel); color: var(--tinta); }
+#tocador button, .janela header button { width: 28px; height: 26px; padding: 0; line-height: 1; border: 2px solid; background: var(--papel); color: var(--tinta); }
 .corpo { display: grid; gap: 10px; margin: 5px; padding: 12px; overflow: auto; background: var(--tela); }
 h1, h2 { font-size: 30.5px; font-weight: 400; }
 .linha { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -56,8 +56,13 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #labirinto { width: 100%; }
 #quadra { width: 100%; image-rendering: auto; touch-action: none; }
 #block-destroyer { width: 460px; }
-#video { width: 100%; min-height: 200px; aspect-ratio: 16/9; border: 0; background: #000; }
-#faixas { display: grid; gap: 4px; max-height: 136px; overflow: auto; }
+/* o YouTube exige o player visível, com pelo menos 200x200 */
+#tocador { position: absolute; top: 16px; right: 16px; z-index: 9000; width: 226px; box-shadow: 6px 6px 0 #0007; animation: chega .35s steps(6); }
+#tocador iframe { display: block; width: 100%; height: 200px; border: 0; background: #000; }
+#tocador div { display: flex; align-items: center; gap: 4px; padding: 4px; }
+#tocador span { flex: 1; overflow: hidden; font-size: 15.3px; white-space: nowrap; text-overflow: ellipsis; }
+@keyframes chega { from { transform: translateX(260px); } }
+#faixas { display: grid; gap: 4px; }
 #faixas button { text-align: left; }
 #faixas [aria-current=true] { background: var(--titulo); color: var(--titulo-tinta); }
 #dificuldades button { padding: 5px; border: 2px solid var(--sombra); background: #000; }
@@ -105,4 +110,5 @@ button:not(#dica):active, #icones button:active span { background: #ffd21f; colo
 
 @media (max-width: 560px) {
   .janela { inset: 0 !important; width: auto !important; max-width: none; height: 100%; }
+  #tocador { z-index: 0; }
 }
