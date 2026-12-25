@@ -62,8 +62,7 @@ for (const j of janelas) {
 }
 for (const b of document.querySelectorAll('[data-abre]')) b.onclick = () => abre($(b.dataset.abre));
 
-const reposiciona = () => janelas.filter(j => j.open).forEach(j => move(j, j.offsetLeft, j.offsetTop));
-addEventListener('resize', reposiciona);
+addEventListener('resize', () => janelas.filter(j => j.open).forEach(j => move(j, j.offsetLeft, j.offsetTop)));
 
 // ---- aparência ----
 function aplicaTema(tema) {
