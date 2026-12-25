@@ -1,5 +1,6 @@
 @font-face { font-family: VT323; src: url(fontes/VT323.woff2); font-display: swap; }
-@font-face { font-family: "Pixelify Sans"; src: url(fontes/PixelifySans.woff2); font-weight: 400 700; font-display: swap; }
+/* desenho próximo ao da fonte do Noita, com licença livre */
+@font-face { font-family: Tiny5; src: url(fontes/Tiny5.woff2); font-display: swap; }
 
 /* Labirinto: cada nível do 100 Chance é um tema */
 body {
@@ -16,7 +17,7 @@ body {
 
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
-body { font: 20px/1.15 VT323, monospace; color: var(--tinta); background: var(--fundo); }
+body { font: 24px/1 Tiny5, sans-serif; color: var(--tinta); background: var(--fundo); }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: var(--link); }
@@ -34,21 +35,21 @@ canvas { display: block; image-rendering: pixelated; }
 }
 
 #icones { position: absolute; left: 14px; top: 14px; }
-#icones button { width: 112px; padding: 3px 0; border: 0; background: none; line-height: 1; font-size: 18px; }
+#icones button { width: 112px; padding: 3px 0; border: 0; background: none; }
 #icones canvas { width: 40px; height: 40px; margin: 0 auto 4px; padding: 4px; box-sizing: content-box; background: #000; }
 #icones span { padding: 1px 5px; background: var(--papel); }
 
-.janela { position: absolute; inset: auto; width: 340px; max-width: 100%; max-height: 100%; padding: 0; color: inherit; box-shadow: 6px 6px 0 #0007; }
+.janela { position: absolute; inset: auto; width: 400px; max-width: 100%; max-height: 100%; padding: 0; color: inherit; box-shadow: 6px 6px 0 #0007; }
 .janela[open] { display: flex; flex-direction: column; }
-.janela header { display: flex; justify-content: space-between; align-items: center; padding: 3px 4px 3px 9px; background: var(--titulo); color: var(--titulo-tinta); font: 18px "Pixelify Sans"; cursor: move; touch-action: none; user-select: none; }
+.janela header { display: flex; justify-content: space-between; align-items: center; padding: 3px 4px 3px 9px; background: var(--titulo); color: var(--titulo-tinta); cursor: move; touch-action: none; user-select: none; }
 .janela header button { width: 28px; height: 26px; padding: 0; line-height: 1; border: 2px solid; background: var(--papel); color: var(--tinta); }
 .corpo { display: grid; gap: 10px; margin: 5px; padding: 12px; overflow: auto; background: var(--tela); }
-h1, h2 { font: 700 27px/1.1 "Pixelify Sans"; }
+h1, h2 { font-size: 32px; font-weight: 400; }
 .linha { display: flex; flex-wrap: wrap; gap: 8px; }
 .lista { display: grid; gap: 9px; padding: 0; list-style: none; }
-.lista small { display: block; font-size: 18px; }
+.lista small { display: block; margin-top: 3px; font-size: 16px; line-height: 1.25; }
 
-.corpo input, .corpo textarea, output { width: 100%; min-width: 0; padding: 6px; border: 2px solid var(--sombra); background: #0a0a0a; color: #a8f0b8; }
+.corpo input, .corpo textarea, output { width: 100%; min-width: 0; padding: 6px; border: 2px solid var(--sombra); background: #0a0a0a; color: #a8f0b8; font: 20px/1.15 VT323, monospace; }
 output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 #cem-chance { width: 360px; } /* 320 de canvas + 40 de moldura */
@@ -71,6 +72,8 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #abertas { flex: 1; display: flex; gap: 6px; overflow: auto; }
 #abertas button { white-space: nowrap; }
 #relogio { align-self: center; padding: 0 6px; }
+
+#areia { position: absolute; inset: 0; pointer-events: none; }
 
 #mascote { position: absolute; right: 20px; bottom: 6px; display: flex; align-items: flex-end; gap: 12px; }
 #fala { max-width: 230px; min-height: 43px; margin-bottom: 34px; padding: 8px 10px; }
