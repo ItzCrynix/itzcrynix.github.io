@@ -27,7 +27,7 @@ canvas { display: block; image-rendering: pixelated; }
 .botao { padding: 3px 12px; }
 .botao:active { border-color: var(--sombra) var(--claro) var(--claro) var(--sombra); }
 
-#mesa { position: fixed; inset: 0 0 42px; background: #000 0 0/960px 648px; image-rendering: pixelated; }
+#mesa { position: fixed; inset: 0 0 42px; background: #000 center/cover; image-rendering: pixelated; }
 [data-tema=laranja] #mesa {
   --bolas: radial-gradient(circle, #e58f3c 0 28%, #7a2f1d 29% 38%, transparent 39%);
   background: var(--bolas) 0 0/112px 112px, var(--bolas) 56px 56px/112px 112px;
