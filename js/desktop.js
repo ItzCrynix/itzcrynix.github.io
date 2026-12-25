@@ -2,6 +2,7 @@ import {ICONES, pintaSprite, pintaTela} from './sprites.js';
 import {TELAS} from './telas.js';
 import {brainfuck} from './brainfuck.js';
 import {montaCemChance} from './cem-chance.js';
+import {montaBlockDestroyer} from './block-destroyer.js';
 
 const $ = id => document.getElementById(id);
 const mesa = $('mesa'), mortis = $('mortis');
@@ -84,10 +85,12 @@ function papelDeParede(nivel, cor) {
 }
 $('temas').onclick = e => e.target.value && aplicaTema(e.target.value);
 
-// ---- 100 Chance ----
+// ---- jogos ----
 montaCemChance($('labirinto'), $('labirinto-controles'), nivel => {
   if (document.body.dataset.tema !== 'laranja') aplicaTema('lab' + nivel); // o sistema muda de cor junto com o nível
 });
+
+montaBlockDestroyer($('quadra'), $('dificuldades'), $('placar'));
 
 // ---- brainfuck e calculadora ----
 const tenta = f => { try { return f(); } catch (e) { return 'Erro: ' + e.message; } };
