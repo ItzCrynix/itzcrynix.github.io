@@ -5,6 +5,7 @@ import {montaCemChance} from './cem-chance.js';
 import {montaBlockDestroyer} from './block-destroyer.js';
 import {montaMascote} from './mascote.js';
 import {montaAreia} from './areia.js';
+import {montaSom, som} from './som.js';
 
 const $ = id => document.getElementById(id);
 const mesa = $('mesa');
@@ -23,7 +24,8 @@ function abre(j) {
   if (!j.open) {
     j.show();
     move(j, ...j.dataset.pos.split(','));
-  }
+    som.abre();
+  } else som.clica();
   foca(j);
   j.querySelector('canvas')?.focus();
   atualizaBarra();
@@ -60,7 +62,10 @@ for (const j of janelas) {
   j.insertAdjacentHTML('afterbegin', `<header>${j.id}<button aria-label="Fechar ${j.id}">x</button></header>`);
   const barra = j.firstElementChild;
   barra.onpointerdown = arrasta;
-  barra.lastElementChild.onclick = () => j.close();
+  barra.lastElementChild.onclick = () => {
+    som.fecha();
+    j.close();
+  };
   j.onclose = atualizaBarra;
   j.addEventListener('pointerdown', () => foca(j));
 
@@ -68,6 +73,7 @@ for (const j of janelas) {
 }
 $('icones').append(atalho($('leia-me')));
 $('menu').onclick = () => $('menu').hidePopover();
+$('iniciar').onclick = som.clica;
 for (const b of document.querySelectorAll('[data-abre]')) b.onclick = () => abre($(b.dataset.abre));
 
 addEventListener('resize', () => janelas.filter(j => j.open).forEach(j => move(j, j.offsetLeft, j.offsetTop)));
@@ -90,7 +96,11 @@ function papelDeParede(nivel, cor) {
   pintaTela(ctx, TELAS[nivel].map(v => v % 128 < 13 ? v : 0), cor); // abaixo de 13 é parede
   return c.toDataURL();
 }
-$('temas').onclick = e => e.target.value && aplicaTema(e.target.value);
+$('temas').onclick = e => {
+  if (!e.target.value) return;
+  aplicaTema(e.target.value);
+  som.vence();
+};
 
 // ---- jogos ----
 montaCemChance($('labirinto'), $('labirinto-controles'), nivel => {
@@ -102,18 +112,23 @@ montaBlockDestroyer($('quadra'), $('dificuldades'), $('placar'));
 // ---- brainfuck e calculadora ----
 const tenta = f => { try { return f(); } catch (e) { return 'Erro: ' + e.message; } };
 
-$('bf-executar').onclick = () => $('bf-saida').value = tenta(() => brainfuck($('bf-fonte').value, $('bf-entrada').value) || '(sem saída)');
+$('bf-executar').onclick = () => {
+  som.clica();
+  $('bf-saida').value = tenta(() => brainfuck($('bf-fonte').value, $('bf-entrada').value) || '(sem saída)');
+};
 
 const OPERACOES = {soma: (a, b) => a + b, igual: (a, b) => a === b, maior: (a, b) => a > b, menor: (a, b) => a < b};
 $('calc-operacoes').onclick = e => {
   const opera = OPERACOES[e.target.value];
   if (!opera) return;
+  som.clica();
   const numeros = [$('calc-a').value.trim(), $('calc-b').value.trim()];
   const r = numeros.every(n => /^-?\d+$/.test(n)) ? opera(...numeros.map(BigInt)) : 'Use só números inteiros.';
   $('calc-saida').value = r === true ? 'verdadeiro' : r === false ? 'falso' : r;
 };
 
-// ---- areia, mascote e relógio ----
+// ---- som, areia, mascote e relógio ----
+montaSom($('som'));
 montaAreia($('areia'), mesa);
 
 montaMascote($('dica'), $('fala'), $('fala-leitor'), [

@@ -1,3 +1,5 @@
+import {som} from './som.js';
+
 // Port do Block Destroyer, feito em pygame. Medidas em pixels e velocidades por tick, como no original.
 const LARGURA = 640, ALTURA = 480, RAIO = 10;
 const RAQUETE = {largura: 192, altura: 10, y: 460, velocidade: 2};
@@ -73,8 +75,12 @@ export function montaBlockDestroyer(canvas, menu, placar) {
     const ticks = Math.floor((agora - antes) * TICKS_POR_MS);
     antes += ticks / TICKS_POR_MS;
     // no máximo 100 ms por quadro: quem volta de outra aba não perde a bola
+    const blocos = p.blocos.length, descia = p.bola.vy > 0;
     for (let i = 0; i < Math.min(ticks, 36) && !p.fim; i++) tick(p);
     pinta();
+    if (p.fim) (p.fim === 'venceu' ? som.vence : som.morre)();
+    else if (p.blocos.length < blocos) som.quebra();
+    else if (descia && p.bola.vy < 0) som.bate();
     if (p.fim) placar.textContent = p.fim === 'venceu' ? 'Você quebrou tudo!' : 'A bola caiu. Escolha a dificuldade para tentar de novo.';
     else quadro = requestAnimationFrame(anima);
   }

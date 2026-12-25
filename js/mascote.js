@@ -1,3 +1,5 @@
+import {som} from './som.js';
+
 // A caveira do 100 Chance redesenhada em 16x16. # branco, r vermelho, _ preto, espaço transparente.
 const CORPO = [
   '  ############  ',
@@ -62,6 +64,7 @@ export function montaMascote(botao, balao, leitor, dicas) {
   function avanca() {
     quadro++;
     if (ditas < texto.length) {
+      if (texto[ditas] !== ' ') som.fala();
       ditas += 2;
       ultima = quadro;
     }
@@ -77,8 +80,12 @@ export function montaMascote(botao, balao, leitor, dicas) {
   botao.onpointerenter = () => {
     if (humor === 'dormindo') {
       fica('surpreso', 700);
+      som.assusta();
       diz('Hã? Eu não estava dormindo.');
-    } else if (humor === 'normal') fica('feliz', 900);
+    } else if (humor === 'normal') {
+      fica('feliz', 900);
+      som.alegra();
+    }
   };
 
   botao.onclick = () => {
@@ -86,10 +93,12 @@ export function montaMascote(botao, balao, leitor, dicas) {
     cliques = [...cliques.filter(t => agora - t < 2500), agora];
     if (cliques.length > 4) {
       fica('bravo', 2500);
+      som.irrita();
       diz('Você irritou os deuses!');
       return;
     }
     fica('surpreso', 300);
+    som.pula();
     diz(dicas[dica++ % dicas.length]);
     if (!semMovimento.matches) canvas.animate([
       {transform: 'none'},

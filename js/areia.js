@@ -1,3 +1,5 @@
+import {som} from './som.js';
+
 // Ouro que cai como no Noita: cada pixel desce, escorrega pelos lados e empilha.
 const LADO = 4; // tamanho do grão na tela
 const MAXIMO = 2500;
@@ -48,6 +50,7 @@ export function montaAreia(canvas, mesa) {
   }
 
   function jorra() {
+    if (Math.random() < 0.2) som.ouro();
     for (let i = 0; i < 4; i++) {
       areia.poe(Math.floor(ponteiro.x / LADO + Math.random() * 7 - 3), Math.floor(ponteiro.y / LADO + Math.random() * 5 - 2));
     }

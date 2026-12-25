@@ -71,6 +71,7 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #menu canvas { width: 32px; height: 32px; padding: 4px; background: #000; }
 #abertas { flex: 1; display: flex; gap: 6px; overflow: auto; }
 #abertas button { white-space: nowrap; }
+#som { white-space: nowrap; }
 #relogio { align-self: center; padding: 0 6px; }
 
 #areia { position: absolute; inset: 0; pointer-events: none; }
