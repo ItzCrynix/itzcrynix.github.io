@@ -1,6 +1,6 @@
 @font-face { font-family: VT323; src: url(fontes/VT323.woff2); font-display: swap; }
 /* Um pixel dela é 1/7,63 do tamanho: 15.3, 22.9 e 30.5px caem em pixel inteiro */
-@font-face { font-family: Noita; src: url(fontes/NoitaPixel.ttf); ascent-override: 130%; /* centraliza nos botões */ font-display: swap; }
+@font-face { font-family: Noita; src: url(fontes/NoitaPixel.ttf); ascent-override: 117%; /* centraliza nos botões */ font-display: swap; }
 
 /* Labirinto: cada nível do 100 Chance é um tema */
 body {
@@ -77,12 +77,13 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 @media (min-width: 1200px) and (min-height: 760px) { #cem-chance { width: 680px; } }
 
 #barra { position: fixed; inset: auto 0 0; z-index: 9999; display: flex; gap: 6px; height: 42px; padding: 3px 6px; border-width: 3px 0 0; }
+#barra .botao { padding-block: 0; }
 #iniciar { display: flex; align-items: center; gap: 8px; }
 #iniciar canvas { width: 24px; height: 24px; background: #000; }
 #menu { position: fixed; inset: auto auto 42px 0; width: 270px; max-height: calc(100% - 42px); padding: 5px; color: inherit; box-shadow: 6px -6px 0 #0007; }
 #menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 4px 6px; border: 0; background: none; text-align: left; }
 #menu canvas { width: 32px; height: 32px; padding: 4px; background: #000; }
-#abertas { flex: 1; display: flex; gap: 6px; overflow: auto; }
+#abertas { flex: 1; display: flex; gap: 6px; overflow: auto hidden; }
 #abertas button { white-space: nowrap; }
 #som { white-space: nowrap; }
 #relogio { align-self: center; padding: 0 6px; }
