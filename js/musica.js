@@ -4,15 +4,14 @@ import {mudo} from './som.js';
 // Para trocar as músicas, edite a lista: [arquivo .mp3 ou o que vem depois de "v=" no link do YouTube, nome].
 const MUSICAS = [
   ['audio/spacing-around.mp3', 'Spacing around'], // tema do Space Invaders: precisa ser a primeira
-  ['gt68lSqpCUM', 'Enter the Caves'],
-  ['s5iymL05PFc', "Daddy Long-Leg's Surprise"],
-  ['xd-RUuolQ7k', 'Sweet Depths'],
-  ['gPdhJgxWMT8', 'Teleport to Happier Times'],
-  ['fbmJHudefOU', "There's Sand in My Wand"],
-  ['WOplPqnG2CU', 'Beat of The Kosmos'],
-  ['zocCCIoL4_M', 'Peace At Last'],
-  ['NcpIbfZuvHk', 'Holy Mountain Theme'],
-  ['RqyaXoyG_4w', 'Kick the Cart!'],
+  ['mbkEfHwHlBs', 'Secret of the Forest - Chrono Trigger'],
+  ['cMuiPbp6nXY', 'Special 8 - Super Mario 3D Land'],
+  ['d-T0kTbZ474', 'Underwater - New Super Mario Bros. Wii'],
+  ['oTu4WcpB9Iw', 'Mii Editor - Mii Maker (Wii U)'],
+  ['YQhHpGJvO5w', 'Café - Rhythm Heaven Fever'],
+  ['NcpIbfZuvHk', 'Holy Mountain Theme - Noita'],
+  ['UV7Dk3Bo0rE', "It's TV Time! (1984 Synth Funk/G-Funk Mix) - Deltarune"],
+  ['e7JHrEbnH78', 'Bargain Bin Boys - OMORI'],
 ];
 const YOUTUBE = 'https://www.youtube-nocookie.com';
 const VOLUME = 30; // de 0 a 100
