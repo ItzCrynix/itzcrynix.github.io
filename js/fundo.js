@@ -58,9 +58,9 @@ export function montaFundo(canvas, mesa) {
   const imagem = Object.assign(document.createElement('canvas'), {width: LARGURA, height: ALTURA}).getContext('2d');
   // sem placa de vídeo, o shader travaria o site: melhor um labirinto reto
   const gl = canvas.getContext('webgl', {antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true});
-  const parado = !gl || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let parado = !gl || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gotas = Array.from({length: GOTAS}, () => ({x: 0, y: 0, nasceu: -1e6}));
-  let uniforme, proxima = 0, antes = 0;
+  let uniforme, proxima = 0, antes = 0, lentos = 0;
 
   function pinta(agora) {
     gl.uniform1f(uniforme('tempo'), agora / 1000);
@@ -92,10 +92,12 @@ export function montaFundo(canvas, mesa) {
 
   if (!parado) {
     const anima = agora => {
-      requestAnimationFrame(anima);
-      if (agora - antes < 30) return; // uns 30 quadros por segundo bastam
+      if (agora - antes < 30) return requestAnimationFrame(anima); // uns 30 quadros por segundo bastam
+      lentos = agora - antes > 150 ? lentos + 1 : 0;
+      parado = lentos > 4; // pesado demais para este aparelho: o labirinto fica reto
       antes = agora;
       pinta(agora);
+      if (!parado) requestAnimationFrame(anima);
     };
     requestAnimationFrame(anima);
 
@@ -112,7 +114,7 @@ export function montaFundo(canvas, mesa) {
     };
     let ultima = null; // null: ninguém está arrastando
     mesa.addEventListener('pointerdown', e => {
-      if (e.target === mesa) ultima = pinga(e); // só no papel de parede
+      if (e.target === mesa && !parado) ultima = pinga(e); // só no papel de parede
     });
     addEventListener('pointermove', e => {
       if (ultima !== null && performance.now() - ultima > INTERVALO) ultima = pinga(e);
