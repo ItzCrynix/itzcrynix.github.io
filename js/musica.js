@@ -19,19 +19,21 @@ const ACABOU = 0;
 
 const relogio = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-export function montaMusica(cartao, lista) {
-  const acha = seletor => cartao.querySelector(seletor);
-  const tela = acha('iframe'), barra = acha('input'), botaoToca = acha('.toca'), [passou, falta] = cartao.querySelectorAll('time');
+export function montaMusica(player, lista) {
+  const acha = seletor => player.querySelector(seletor);
+  const tela = acha('iframe'), barra = acha('input'), botaoToca = acha('.toca'), [passou, falta] = player.querySelectorAll('time');
+  const titulo = acha('span');
   const faixa = new Audio();
   faixa.volume = VOLUME / 100;
   faixa.muted = mudo;
-  let atual = 0, falhas = 0, pronto = false, tocando = false, tempo = 0, duracao = 0;
+  let atual = -1, falhas = 0, pronto = false, tocando = false, tempo = 0, duracao = 0;
   const manda = msg => tela.contentWindow.postMessage(JSON.stringify(msg), YOUTUBE);
   const comando = (func, ...args) => pronto && manda({event: 'command', func, args});
   const ehArquivo = () => tela.hidden;
 
   function mostraTempo(t, d) {
     [tempo, duracao] = [t, d || 0];
+    barra.disabled = !duracao;
     barra.max = duracao || 1;
     barra.value = tempo;
     barra.style.setProperty('--passou', `${duracao ? tempo / duracao * 100 : 0}%`);
@@ -41,8 +43,21 @@ export function montaMusica(cartao, lista) {
   function mostraTocando(sim) {
     tocando = sim;
     botaoToca.ariaLabel = sim ? 'Pausar' : 'Tocar';
-    cartao.classList.toggle('tocando', sim);
+    player.classList.toggle('tocando', sim);
   }
+  // título que não cabe desliza, como num <marquee>; o CSS repete o nome para emendar a volta
+  function mede() {
+    player.classList.remove('passa');
+    player.classList.toggle('passa', titulo.offsetWidth > titulo.parentElement.clientWidth);
+  }
+  function mostraNome(nome) {
+    titulo.textContent = titulo.dataset.nome = nome;
+    titulo.style.animationDuration = `${nome.length / 4}s`;
+    mede();
+  }
+  mostraNome(MUSICAS[0][1]);
+  new ResizeObserver(mede).observe(titulo.parentElement);
+  document.fonts.ready.then(mede);
 
   function toca(i) {
     atual = (i + MUSICAS.length) % MUSICAS.length;
@@ -55,8 +70,7 @@ export function montaMusica(cartao, lista) {
       faixa.play().catch(() => {}); // o erro de verdade chega em onerror
     } else if (pronto) comando('loadVideoById', id);
     else tela.src = `${YOUTUBE}/embed/${id}?enablejsapi=1&autoplay=1&mute=${+mudo}&origin=${location.origin}`;
-    acha('span').textContent = nome;
-    cartao.hidden = false;
+    mostraNome(nome);
     localStorage.musica = '';
     mostraTocando(false); // até a faixa nova começar
     mostraTempo(0, 0);
@@ -82,14 +96,11 @@ export function montaMusica(cartao, lista) {
   acha('.volta').onclick = () => escolhe(atual - 1);
   acha('.avanca').onclick = () => escolhe(atual + 1);
   botaoToca.onclick = () => {
+    if (atual < 0) return toca(0);
     if (tocando) return para();
     localStorage.musica = '';
     if (ehArquivo()) faixa.play().catch(() => {});
     else comando('playVideo');
-  };
-  acha('.fecha').onclick = () => {
-    para();
-    cartao.hidden = true;
   };
   barra.oninput = () => {
     if (ehArquivo()) faixa.currentTime = barra.value;
@@ -131,16 +142,16 @@ export function montaMusica(cartao, lista) {
     comando(mudo ? 'mute' : 'unMute');
   });
 
-  // O navegador só deixa tocar depois do primeiro clique ou tecla. Em tela pequena, só pela janela de música ou pelo jogo.
+  // O navegador só deixa tocar depois do primeiro clique ou tecla. Em tela pequena, só se a pessoa pedir.
   const gestos = innerWidth < 960 || localStorage.musica === 'parada' ? [] : ['click', 'keydown'];
   const comeca = () => {
     if (navigator.userActivation?.hasBeenActive === false) return;
     for (const g of gestos) removeEventListener(g, comeca);
-    if (cartao.hidden) toca(0);
+    if (atual < 0) toca(0);
   };
   for (const g of gestos) addEventListener(g, comeca);
 
   return () => { // toca o tema do Space Invaders, a não ser que a pessoa tenha parado a música
-    if (localStorage.musica !== 'parada' && (cartao.hidden || atual)) toca(0);
+    if (localStorage.musica !== 'parada' && atual) toca(0);
   };
 }

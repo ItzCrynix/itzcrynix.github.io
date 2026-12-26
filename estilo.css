@@ -34,7 +34,7 @@ noscript p { position: relative; max-width: 412px; margin: 140px 14px; padding: 
 .janela { position: absolute; inset: auto; width: 412px; max-width: 100%; max-height: 100%; padding: 0; color: inherit; box-shadow: 6px 6px 0 #0007; }
 .janela[open] { display: flex; flex-direction: column; }
 .janela header { display: flex; justify-content: space-between; align-items: center; padding: 3px 4px 3px 9px; background: var(--titulo); color: #000; cursor: move; touch-action: none; user-select: none; }
-#tocador button, .janela header button { width: 28px; height: 26px; padding: 0; line-height: 1; border: 2px solid; background: var(--papel); color: var(--tinta); }
+.janela header button { width: 28px; height: 26px; padding: 0; line-height: 1; border: 2px solid; background: var(--papel); color: var(--tinta); }
 .corpo { display: grid; grid-auto-rows: max-content; gap: 10px; margin: 5px; padding: 12px; overflow: auto; background: var(--papel); }
 h1, h2 { font-size: 30.5px; font-weight: 400; }
 .linha { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -50,26 +50,31 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #quadra, #invasores, #campo { width: 100%; image-rendering: auto; touch-action: none; }
 #block-destroyer, #space-invaders { width: 460px; }
 /* o YouTube exige o player visível, com pelo menos 200x200 */
-#tocador { position: absolute; top: 16px; right: 16px; z-index: 9000; width: 246px; box-shadow: 6px 6px 0 #0007; animation: chega .35s steps(6); }
+#tocador { display: flex; align-items: center; min-width: 0; }
 #tocador iframe { position: absolute; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; } /* só o som; display: none poderia parar o vídeo */
-#tocador div { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 6px; }
-#tocador time { min-width: 34px; font-size: 15.3px; }
+#tocador > div { width: 230px; min-width: 0; margin-left: 4px; }
+#tocador p { overflow: hidden; font-size: 15.3px; line-height: 17px; white-space: nowrap; text-overflow: ellipsis; }
+#tocador div div { display: flex; align-items: center; gap: 6px; height: 17px; }
+#tocador time { min-width: 34px; font-size: 15.3px; line-height: 1; }
 #tocador time:last-child { text-align: right; }
-#tocador input { --barra: linear-gradient(var(--titulo) 0 0) 0 50% / var(--passou, 0%) 4px, linear-gradient(#666 0 0) 50% / 100% 4px; flex: 1; min-width: 0; height: 24px; margin: 0; appearance: none; background: var(--barra); background-repeat: no-repeat; cursor: pointer; }
+#tocador input { --barra: linear-gradient(var(--titulo) 0 0) 0 50% / var(--passou, 0%) 4px, linear-gradient(#666 0 0) 50% / 100% 4px; flex: 1; min-width: 0; height: 17px; margin: 0; appearance: none; background: var(--barra); background-repeat: no-repeat; cursor: pointer; }
 #tocador input::-webkit-slider-thumb { appearance: none; width: 10px; height: 14px; background: var(--tinta); }
 #tocador input::-moz-range-thumb { width: 10px; height: 14px; border: 0; border-radius: 0; background: var(--tinta); }
-#tocador div button:not(.fecha) { width: 46px; height: 32px; border: 0; }
-#tocador.tocando .tocar, #tocador:not(.tocando) .pausar, .som[aria-pressed=true] .corte, .som[aria-pressed=false] .ondas { display: none; }
+#tocador button { width: 34px; height: 32px; padding: 0; border: 0; background: none; color: inherit; }
+#tocador.tocando .tocar, #tocador:not(.tocando) .pausar, #som[aria-pressed=true] .corte, #som[aria-pressed=false] .ondas { display: none; }
 svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColor; shape-rendering: crispEdges; pointer-events: none; }
 .volta svg { scale: -1 1; }
-#tocador span { flex: 1; font-size: 15.3px; line-height: 1.1; }
-@keyframes chega { from { transform: translateX(260px); } }
+#tocador span { display: inline-block; }
+#tocador.passa span { animation: desliza linear infinite; }
+#tocador.passa span::after { content: attr(data-nome) / ''; margin-left: 32px; padding-right: 32px; }
+@keyframes desliza { to { transform: translateX(-50%); } }
 #música { width: 560px; }
 #leia-me { width: 680px; }
 #leia-me img { width: 100%; height: auto; border: 3px solid var(--tinta); }
 @media (min-width: 641px) {
   #leia-me .corpo { grid-template-columns: 1fr 46%; align-content: start; column-gap: 16px; }
-  #leia-me img { grid-area: 1 / 2 / span 6; }
+  #leia-me img { grid-area: 1 / 2 / span 4; }
+  #leia-me .linha { grid-column: 1 / -1; }
 }
 #faixas { display: grid; gap: 4px; }
 #faixas button { text-align: left; }
@@ -84,7 +89,7 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 .controles button { height: 48px; border: 2px solid var(--tinta); background: var(--papel); touch-action: manipulation; }
 @media (pointer: coarse) {
   .controles { display: grid; }
-  #tocador button, .janela header button { width: 40px; height: 34px; }
+  .janela header button { width: 40px; height: 34px; }
 }
 @media (min-width: 1200px) and (min-height: 760px) { #cem-chance { width: 680px; } }
 
@@ -115,7 +120,7 @@ button:hover > canvas[data-icone] { animation: quica .4s ease-in-out infinite; }
 @keyframes respira { 50% { transform: scale(1.04, .95); } }
 @keyframes quica { 50% { transform: translateY(-5px) scale(.97, 1.04); } }
 @keyframes treme { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
-@media (prefers-reduced-motion: reduce) { #dica canvas, [data-icone], #tocador { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { #dica canvas, [data-icone], #tocador span { animation: none !important; } }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* por último, para valer sobre o fundo de cada botão */
@@ -135,15 +140,14 @@ button:not(#dica):active, #icones button:active span { background: #ffd21f; colo
   #barra .botao { padding-inline: 6px; }
   #relogio { margin-left: auto; }
   #mascote { right: 8px; z-index: 0; }
-  #tocador { z-index: 0; top: 104px; right: 8px; }
+  #tocador, #tocador > div { flex: 1; }
 }
 @media (max-width: 640px) { #submenu { left: 24px; width: min(300px, 100% - 24px); box-shadow: -6px 0 0 #0007; } }
-@media (max-width: 359px) { #relogio { display: none; } }
+@media (max-width: 480px) { #relogio, #tocador .volta, #tocador div div { display: none; } } /* sobra lugar para o título */
+@media (max-width: 359px) { #tocador .avanca { display: none; } }
 @media (max-height: 480px) {
   :is(#cem-chance, #plantador) .corpo { grid-template-columns: 1fr auto; align-items: center; }
   :is(#cem-chance, #plantador) p { grid-column: 1 / -1; }
   #temas { grid-template-columns: repeat(4, 1fr); }
-  #tocador { inset: 4px auto auto 130px; }
-  #tocador div { padding-block: 1px; }
   #fala { max-width: 180px; }
 }

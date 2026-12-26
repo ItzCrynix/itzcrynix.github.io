@@ -88,21 +88,19 @@ const ALTO_FALANTE = `<svg viewBox="0 0 12 10"><path d="M0 3h3v4H0zM3 2h1v6H3zM4
   <path class="ondas" d="M7 4h1v2H7zM8 2h1v1H8zM9 3h1v4H9zM8 7h1v1H8z"/>
   <path class="corte" d="M7 3h1v1H7zM10 3h1v1h-1zM8 4h2v2H8zM7 6h1v1H7zM10 6h1v1h-1z"/></svg>`;
 
-// Há um botão na barra de tarefas e outro no player. Quem toca música escuta o evento 'mudo'.
-export function montaSom(botoes) {
-  const mostra = () => botoes.forEach(b => b.ariaPressed = !mudo);
+// Quem toca música escuta o evento 'mudo'.
+export function montaSom(botao) {
+  const mostra = () => botao.ariaPressed = !mudo;
   mudo = localStorage.mudo === '1';
-  for (const b of botoes) {
-    b.innerHTML = ALTO_FALANTE;
-    b.title = b.ariaLabel = 'Som';
-    b.onclick = () => {
-      mudo = !mudo;
-      localStorage.mudo = mudo ? '1' : '';
-      mostra();
-      dispatchEvent(new Event('mudo'));
-      som.clica();
-    };
-  }
+  botao.innerHTML = ALTO_FALANTE;
+  botao.title = botao.ariaLabel = 'Som';
+  botao.onclick = () => {
+    mudo = !mudo;
+    localStorage.mudo = mudo ? '1' : '';
+    mostra();
+    dispatchEvent(new Event('mudo'));
+    som.clica();
+  };
   mostra();
 
   let embaixo;

@@ -169,7 +169,7 @@ $('calc-operacoes').onclick = e => {
 $('botao-codigo').onclick = e => e.target.select();
 
 // ---- som, música, mascote e relógio ----
-montaSom(document.querySelectorAll('.som'));
+montaSom($('som'));
 const tocaTema = montaMusica($('tocador'), $('faixas'));
 montaSpaceInvaders($('invasores'), tocaTema);
 
