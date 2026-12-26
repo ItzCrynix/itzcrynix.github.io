@@ -171,8 +171,11 @@ button:not(#dica):active, #menu a:active, #icones button:active span { backgroun
   #tocador, #tocador > div { flex: 1; }
 }
 @media (max-width: 640px) { #submenu { left: 24px; width: min(300px, 100% - 24px); box-shadow: -6px 0 0 #0007; } }
-@media (max-width: 480px) { #relogio, #tocador .volta, #tocador div div { display: none; } } /* sobra lugar para o título */
-@media (max-width: 359px) { #tocador .avanca { display: none; } }
+@media (max-width: 480px) {
+  #relogio, #tocador div div { display: none; } /* sobra lugar para o título */
+  #tocador button { width: 30px; }
+}
+@media (max-width: 359px) { #iniciar canvas { display: none; } }
 @media (max-height: 480px) {
   :is(#cem-chance, #plantador) .corpo { grid-template-columns: 1fr auto; align-items: center; }
   :is(#cem-chance, #plantador) p { grid-column: 1 / -1; }
