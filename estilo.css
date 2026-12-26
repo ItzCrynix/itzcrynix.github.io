@@ -64,9 +64,6 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #temas canvas { width: 100%; }
 #temas [aria-pressed=true] { background: #ffd21f; }
 #botao { image-rendering: pixelated; }
-#dificuldades { flex-wrap: nowrap; }
-#dificuldades button { min-width: 0; padding: 5px; border: 2px solid var(--tinta); background: #000; }
-#dificuldades img { display: block; max-width: 100%; height: auto; }
 .controles { display: none; grid-template-columns: repeat(3, 64px); justify-content: center; gap: 4px; user-select: none; }
 .controles button { height: 48px; border: 2px solid var(--tinta); background: var(--papel); touch-action: manipulation; }
 @media (pointer: coarse) {
@@ -128,9 +125,8 @@ button:not(#dica):active, #menu a:active, #icones button:active span { backgroun
 @media (max-width: 640px) { #submenu { left: 24px; width: min(300px, 100% - 24px); box-shadow: -6px 0 0 #0007; } }
 @media (max-width: 359px) { #relogio { display: none; } }
 @media (max-height: 480px) {
-  :is(#cem-chance, #block-destroyer, #plantador) .corpo { grid-template-columns: 1fr auto; align-items: center; }
-  :is(#cem-chance, #block-destroyer, #plantador) p { grid-column: 1 / -1; }
-  #dificuldades { flex-direction: column; }
+  :is(#cem-chance, #plantador) .corpo { grid-template-columns: 1fr auto; align-items: center; }
+  :is(#cem-chance, #plantador) p { grid-column: 1 / -1; }
   #temas { grid-template-columns: repeat(4, 1fr); }
   #tocador { inset: 8px auto auto 130px; }
   #fala { max-width: 180px; }

@@ -146,7 +146,7 @@ for (const b of botoesTema) {
 // ---- jogos ----
 montaCemChance($('labirinto'), $('labirinto-controles'), nivel => aplicaTema('lab' + nivel)); // o sistema muda de cor junto com o nível
 
-montaBlockDestroyer($('quadra'), $('dificuldades'), $('placar'));
+montaBlockDestroyer($('quadra'));
 
 montaPlantador($('campo'), $('campo-controles'));
 
@@ -192,7 +192,7 @@ const DICAS = {
     'Suba uma escada e veja o sistema mudar de cor.',
     'Junte dinheiro. O coelho vende coisas boas.',
   ],
-  'block-destroyer': ['O lado da raquete em que a bola bate decide para onde ela vai.', 'Quanto mais difícil, mais blocos.'],
+  'block-destroyer': ['No menu, as setas trocam a dificuldade.', 'O lado da raquete em que a bola bate decide para onde ela vai.', 'Quanto mais difícil, mais blocos.'],
   'space-invaders': [
     'Só dá para ter um tiro no ar. Mire bem.',
     'Cada alien que cai deixa os outros mais rápidos.',
