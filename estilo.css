@@ -62,8 +62,9 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #tocador.tocando .tocar, #tocador:not(.tocando) .pausar, .som[aria-pressed=true] .corte, .som[aria-pressed=false] .ondas { display: none; }
 svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColor; shape-rendering: crispEdges; pointer-events: none; }
 .volta svg { scale: -1 1; }
-#tocador span { flex: 1; overflow: hidden; font-size: 15.3px; white-space: nowrap; text-overflow: ellipsis; }
+#tocador span { flex: 1; font-size: 15.3px; line-height: 1.1; }
 @keyframes chega { from { transform: translateX(260px); } }
+#música { width: 560px; }
 #faixas { display: grid; gap: 4px; }
 #faixas button { text-align: left; }
 #faixas [aria-current=true] { background: var(--titulo); color: #000; }
