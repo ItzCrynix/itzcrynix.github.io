@@ -1,4 +1,4 @@
-// Efeitos sintetizados na hora, sem arquivos de áudio. O eco de caverna é o toque de Noita.
+// Efeitos sintetizados na hora; só os do Space Invaders são arquivos, os originais do jogo. O eco de caverna é o toque de Noita.
 export let mudo = false;
 let audio, saida;
 
@@ -52,7 +52,15 @@ function ruido(frequencia, {t = 0.1, vol = 0.3, espera = 0} = {}) {
 const escala = (notas, passo, opcoes) => notas.forEach((n, i) => nota(n, {...opcoes, espera: i * passo}));
 const varia = (min, max) => min + Math.random() * (max - min);
 
+const VOLUME_ARQUIVO = 0.3;
+
 export const som = {
+  arquivo: nome => {
+    if (!pronto()) return;
+    const faixa = new Audio(`audio/${nome}.mp3`);
+    faixa.volume = VOLUME_ARQUIVO;
+    faixa.play().catch(() => {}); // sem o efeito, o jogo segue
+  },
   passa: () => nota(900, {tipo: 'triangle', t: 0.03, vol: 0.12}),
   clica: () => nota(520, {ate: 240, t: 0.06}),
   abre: () => { escala([440, 660, 880, 1320], 0.045, {tipo: 'triangle', t: 0.16}); ruido(2400, {t: 0.25, vol: 0.2}); },
