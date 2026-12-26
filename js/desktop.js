@@ -4,6 +4,7 @@ import {brainfuck} from './brainfuck.js';
 import {montaCemChance} from './cem-chance.js';
 import {montaBlockDestroyer} from './block-destroyer.js';
 import {montaSpaceInvaders} from './space-invaders.js';
+import {montaPlantador} from './plantador.js';
 import {montaMascote} from './mascote.js';
 import {montaFundo, paredes} from './fundo.js';
 import {montaSom, som} from './som.js';
@@ -132,6 +133,8 @@ for (const b of botoesTema) {
 montaCemChance($('labirinto'), $('labirinto-controles'), nivel => aplicaTema('lab' + nivel)); // o sistema muda de cor junto com o nível
 
 montaBlockDestroyer($('quadra'), $('dificuldades'), $('placar'));
+
+montaPlantador($('campo'), $('campo-controles'));
 
 // ---- brainfuck e calculadora ----
 const tenta = f => { try { return f(); } catch (e) { return 'Erro: ' + e.message; } };

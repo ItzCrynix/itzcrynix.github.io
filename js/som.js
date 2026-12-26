@@ -77,6 +77,7 @@ export const som = {
   anda: () => ruido(1500, {t: 0.03, vol: 0.4}),
   bate: () => nota(110, {ate: 70, t: 0.06, vol: 0.25}),
   puxa: () => { ruido(500, {t: 0.14, vol: 0.6}); nota(95, {ate: 60, t: 0.18}); },
+  planta: () => nota(330, {ate: 520, tipo: 'triangle', t: 0.08, vol: 0.25}),
   quebra: () => nota(varia(500, 800), {ate: 200, t: 0.08}),
   vence: () => escala([523, 659, 784, 1047, 1319], 0.09, {t: 0.22, vol: 0.22}),
   morre: () => { escala([330, 247, 196, 131], 0.13, {tipo: 'sawtooth', t: 0.3, vol: 0.25}); ruido(180, {t: 0.7, vol: 0.6}); },
