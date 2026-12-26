@@ -173,8 +173,8 @@ $('calc-operacoes').onclick = e => {
 $('botao-codigo').onclick = e => e.target.select();
 
 // ---- som, música, mascote e relógio ----
-montaSom($('som'));
-const tocaTema = montaMusica($('tocador'), $('faixas'), $('som'));
+montaSom(document.querySelectorAll('.som'));
+const tocaTema = montaMusica($('tocador'), $('faixas'));
 montaSpaceInvaders($('invasores'), tocaTema);
 
 // Sem janela aberta, a caveira fala de coisas gerais; com alguma, só da que está na frente.
@@ -184,7 +184,7 @@ const DICAS = {
     'Clique no labirinto do fundo. Ele é mole.',
     'Eu vim de um jogo em assembly. É sério.',
     'As janelas arrastam pela barra de título.',
-    'O botão Som cala tudo. Até eu.',
+    'O alto-falante da barra cala tudo. Até eu.',
   ],
   'leia-me': ['Esse é o Cainan, o dono disto tudo.', 'Quer ver os jogos? Clique em Ver projetos.'],
   'cem-chance': [
