@@ -116,23 +116,33 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 #mascote { position: absolute; right: 20px; bottom: 6px; z-index: 8000; pointer-events: none; display: flex; align-items: flex-end; gap: 12px; }
 #fala { max-width: 230px; min-height: 43px; margin-bottom: 34px; padding: 8px 10px; }
 #fala :last-child { visibility: hidden; }
-#dica { pointer-events: auto; padding: 0; border: 0; background: none; }
+#dica { position: relative; pointer-events: auto; padding: 0; border: 0; background: none; }
 #dica canvas { width: 80px; height: 80px; transform-origin: bottom; animation: respira 1.8s ease-in-out infinite; }
 #dica[data-humor=feliz] canvas { animation: quica .45s ease-in-out infinite; }
 #dica[data-humor=falando] canvas { animation: quica .36s ease-in-out infinite; }
 #dica[data-humor=bravo] canvas { animation: treme .12s linear infinite; }
-#dica[data-humor=dancando] canvas { animation: danca 1s ease-in-out infinite; }
+#dica[data-humor=dancando] canvas { animation: danca .9s ease-in-out infinite alternate, amolece .45s ease-in-out infinite alternate; }
+/* semínima e colcheia que sobem da cabeça */
+#dica::before, #dica::after { content: ''; position: absolute; bottom: 100%; left: 8%; width: 24px; height: 24px; background: #ffd21f; mask: var(--nota); opacity: 0; pointer-events: none; }
+#dica::before { --nota: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path d='M4 0h1v7H4zM2 5h2v1H2zM1 6h3v2H1z'/></svg>"); }
+#dica::after { --nota: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path d='M4 0h1v7H4zM2 5h2v1H2zM1 6h3v2H1zM5 0h1v2H5zM6 1h1v2H6zM7 2h1v2H7z'/></svg>"); left: 60%; }
+#dica[data-humor=dancando]::before, #dica[data-humor=dancando]::after { animation: nota 2.4s linear infinite; }
+#dica[data-humor=dancando]::after { animation-delay: 1.2s; }
 #dica[data-humor=dormindo] canvas { animation-duration: 4s; }
 :is(button, a):hover > canvas[data-icone] { animation: quica .4s ease-in-out infinite; }
 @keyframes respira { 50% { transform: scale(1.04, .95); } }
 @keyframes quica { 50% { transform: translateY(-5px) scale(.97, 1.04); } }
-@keyframes danca {
-  0%, 50%, 100% { transform: scale(1.06, .9); }
-  25% { transform: translateY(-5px) rotate(-9deg); }
-  75% { transform: translateY(-5px) rotate(9deg); }
+@keyframes danca { from { transform: skewX(6deg); } to { transform: skewX(-6deg); } }
+@keyframes amolece { from { scale: 1.03 .96; } to { scale: .98 1.03; } }
+@keyframes nota {
+  0% { transform: translateY(10px); opacity: 0; }
+  20% { transform: translate(4px, 0); opacity: 1; }
+  50% { transform: translate(-3px, -14px); }
+  75% { transform: translate(3px, -26px); opacity: 1; }
+  100% { transform: translateY(-38px); opacity: 0; }
 }
 @keyframes treme { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
-@media (prefers-reduced-motion: reduce) { #dica canvas, [data-icone], #tocador span { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { #dica canvas, #dica::before, #dica::after, [data-icone], #tocador span { animation: none !important; } }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* por último, para valer sobre o fundo de cada botão */
@@ -153,6 +163,7 @@ button:not(#dica):active, #menu a:active, #icones button:active span { backgroun
   #relogio { margin-left: auto; }
   #mascote { right: 9px; bottom: 2px; gap: 6px; }
   #dica canvas { width: 48px; height: 48px; }
+  #dica::before, #dica::after { width: 16px; height: 16px; }
   #fala { max-width: 200px; min-height: 0; margin-bottom: 20px; padding: 5px 8px; font-size: 15.3px; }
   #tocador, #tocador > div { flex: 1; }
 }
