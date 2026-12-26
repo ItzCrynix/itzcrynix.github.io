@@ -61,10 +61,11 @@ export const som = {
     faixa.volume = VOLUME_ARQUIVO;
     faixa.play().catch(() => {}); // sem o efeito, o jogo segue
   },
-  passa: () => nota(900, {tipo: 'triangle', t: 0.03, vol: 0.12}),
-  clica: () => nota(520, {ate: 240, t: 0.06}),
-  abre: () => { escala([440, 660, 880, 1320], 0.045, {tipo: 'triangle', t: 0.16}); ruido(2400, {t: 0.25, vol: 0.2}); },
-  fecha: () => escala([660, 440, 294], 0.045, {tipo: 'triangle', t: 0.12}),
+  passa: () => nota(900, {tipo: 'sine', t: 0.03, vol: 0.08}),
+  clica: () => nota(420, {ate: 260, tipo: 'triangle', t: 0.05, vol: 0.2}),
+  abre: () => escala([392, 587], 0.05, {tipo: 'sine', t: 0.12, vol: 0.18}),
+  fecha: () => escala([587, 392], 0.05, {tipo: 'sine', t: 0.1, vol: 0.16}),
+  tema: () => nota(330, {ate: 392, tipo: 'sine', t: 0.16, vol: 0.14}),
   gota: () => nota(varia(480, 620), {ate: 1250, tipo: 'sine', t: 0.07, vol: 0.22}),
   ouro: () => nota(varia(1500, 2300), {tipo: 'triangle', t: 0.09, vol: 0.2}),
   // caveira
@@ -79,7 +80,7 @@ export const som = {
   puxa: () => { ruido(500, {t: 0.14, vol: 0.6}); nota(95, {ate: 60, t: 0.18}); },
   planta: () => nota(330, {ate: 520, tipo: 'triangle', t: 0.08, vol: 0.25}),
   quebra: () => nota(varia(500, 800), {ate: 200, t: 0.08}),
-  vence: () => escala([523, 659, 784, 1047, 1319], 0.09, {t: 0.22, vol: 0.22}),
+  vence: () => escala([523, 659, 784, 1047], 0.09, {tipo: 'triangle', t: 0.22, vol: 0.22}),
   morre: () => { escala([330, 247, 196, 131], 0.13, {tipo: 'sawtooth', t: 0.3, vol: 0.25}); ruido(180, {t: 0.7, vol: 0.6}); },
 };
 
