@@ -25,7 +25,9 @@ function comentaTroca() {
   const j = naFrente();
   if (j === focada) return;
   focada = j;
-  if (j.offsetWidth !== mesa.clientWidth) caveira.comenta(); // em tela cheia, no celular, ela está escondida atrás
+  // no celular, uma janela alta esconde a caveira
+  const escondida = j.offsetWidth === mesa.clientWidth && j.getBoundingClientRect().bottom > $('dica').getBoundingClientRect().top;
+  if (!escondida) caveira.comenta();
 }
 
 function move(j, x, y) {
