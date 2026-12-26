@@ -63,6 +63,7 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #temas button { padding: 5px; }
 #temas canvas { width: 100%; }
 #temas [aria-pressed=true] { background: #ffd21f; }
+#botao { image-rendering: pixelated; }
 #dificuldades { flex-wrap: nowrap; }
 #dificuldades button { min-width: 0; padding: 5px; border: 2px solid var(--tinta); background: #000; }
 #dificuldades img { display: block; max-width: 100%; height: auto; }
@@ -89,10 +90,10 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #som { white-space: nowrap; }
 #relogio { align-self: center; padding: 0 6px; }
 
-#mascote { position: absolute; right: 20px; bottom: 6px; display: flex; align-items: flex-end; gap: 12px; }
+#mascote { position: absolute; right: 20px; bottom: 6px; z-index: 8000; pointer-events: none; display: flex; align-items: flex-end; gap: 12px; }
 #fala { max-width: 230px; min-height: 43px; margin-bottom: 34px; padding: 8px 10px; }
 #fala :last-child { visibility: hidden; }
-#dica { padding: 0; border: 0; background: none; }
+#dica { pointer-events: auto; padding: 0; border: 0; background: none; }
 #dica canvas { width: 80px; height: 80px; transform-origin: bottom; animation: respira 1.8s ease-in-out infinite; }
 #dica[data-humor=feliz] canvas { animation: quica .45s ease-in-out infinite; }
 #dica[data-humor=falando] canvas { animation: quica .36s ease-in-out infinite; }
@@ -117,10 +118,11 @@ button:not(#dica):active, #menu a:active, #icones button:active span { backgroun
 @media (max-width: 560px), (max-height: 480px) {
   .janela { inset: 0 !important; width: auto !important; max-width: none; height: 100%; }
   #labirinto, #quadra, #invasores, #campo { width: min(100%, (100dvh - 118px) * 4 / 3); margin: 0 auto; } /* 118: barras e bordas */
+  #campo { width: min(100%, (100dvh - 118px) * 16 / 15); }
   #abertas { display: none; }
   #barra .botao { padding-inline: 6px; }
   #relogio { margin-left: auto; }
-  #mascote { right: 8px; }
+  #mascote { right: 8px; z-index: 0; }
   #tocador { z-index: 0; top: 104px; right: 8px; }
 }
 @media (max-width: 640px) { #submenu { left: 24px; width: min(300px, 100% - 24px); box-shadow: -6px 0 0 #0007; } }

@@ -168,6 +168,9 @@ $('calc-operacoes').onclick = e => {
   $('calc-saida').value = r === true ? 'verdadeiro' : r === false ? 'falso' : r;
 };
 
+// ---- contato ----
+$('botao-codigo').onclick = e => e.target.select();
+
 // ---- som, música, mascote e relógio ----
 montaSom($('som'));
 const tocaTema = montaMusica($('tocador'), $('faixas'), $('som'));
