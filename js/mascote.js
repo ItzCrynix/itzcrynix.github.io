@@ -100,11 +100,9 @@ export function montaMascote(botao, balao, leitor, dicas) {
   botao.onpointerenter = () => {
     if (humor === 'dormindo') {
       fica('surpreso', 700);
-      som.assusta();
       diz('Hã? Eu não estava dormindo.');
     } else if (humor === 'normal') {
       fica('feliz', 900);
-      som.alegra();
     }
   };
 

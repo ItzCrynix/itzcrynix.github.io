@@ -71,8 +71,6 @@ export const som = {
   // caveira
   fala: () => nota(varia(260, 420), {t: 0.05, vol: 0.16}),
   pula: () => nota(170, {ate: 760, t: 0.18, vol: 0.25}),
-  alegra: () => escala([660, 990], 0.07, {t: 0.08, vol: 0.14}),
-  assusta: () => nota(300, {ate: 1100, t: 0.14, vol: 0.25}),
   irrita: () => { nota(120, {ate: 45, tipo: 'sawtooth', t: 0.7, vol: 0.5}); ruido(220, {t: 0.6, vol: 0.8}); },
   // jogos
   anda: () => ruido(1500, {t: 0.03, vol: 0.4}),
