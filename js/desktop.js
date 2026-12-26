@@ -1,6 +1,5 @@
 import {ICONES, pintaSprite, pintaTela} from './sprites.js';
 import {TELAS} from './telas.js';
-import {brainfuck} from './brainfuck.js';
 import {montaCemChance} from './cem-chance.js';
 import {montaBlockDestroyer} from './block-destroyer.js';
 import {montaSpaceInvaders} from './space-invaders.js';
@@ -87,20 +86,18 @@ for (const j of janelas) {
   };
   j.addEventListener('pointerdown', e => e.target.closest('header button') || foca(j));
 
-  const b = atalho(j);
-  if (j.id === 'projetos') { // no menu ele é uma pasta, que abre ao lado
-    b.setAttribute('popovertarget', 'submenu');
-    b.onclick = som.clica;
-  }
-  $(j.dataset.menu ?? 'menu')?.append(b); // data-menu vazio: só aparece na janela de projetos
+  if ('jogo' in j.dataset) $('submenu').lastElementChild.before(atalho(j)); // o último é "ver todos"
+  else $('menu').append(atalho(j));
 }
 $('icones').append(atalho($('leia-me')));
 
-// o submenu tem os jogos; o resto fica na janela com a lista toda
-$('submenu').append(atalho($('projetos')));
-$('submenu').lastElementChild.lastElementChild.textContent = 'ver todos';
 $('menu').onclick = e => e.target.closest('[popovertarget]') || $('menu').hidePopover();
-$('iniciar').onclick = som.clica;
+$('iniciar').onclick = $('menu').querySelector('[popovertarget]').onclick = som.clica;
+$('ver-projetos').onclick = () => {
+  som.clica();
+  $('menu').showPopover();
+  $('submenu').showPopover();
+};
 for (const b of document.querySelectorAll('[data-abre]')) b.onclick = () => abre($(b.dataset.abre));
 
 addEventListener('resize', () => janelas.filter(j => j.open).forEach(j => move(j, j.offsetLeft, j.offsetTop)));
@@ -147,24 +144,6 @@ montaBlockDestroyer($('quadra'));
 
 montaPlantador($('campo'), $('campo-controles'));
 
-// ---- brainfuck e calculadora ----
-const tenta = f => { try { return f(); } catch (e) { return 'Erro: ' + e.message; } };
-
-$('bf-executar').onclick = () => {
-  som.clica();
-  $('bf-saida').value = tenta(() => brainfuck($('bf-fonte').value, $('bf-entrada').value) || '(sem saída)');
-};
-
-const OPERACOES = {soma: (a, b) => a + b, igual: (a, b) => a === b, maior: (a, b) => a > b, menor: (a, b) => a < b};
-$('calc-operacoes').onclick = e => {
-  const opera = OPERACOES[e.target.value];
-  if (!opera) return;
-  som.clica();
-  const numeros = [$('calc-a').value.trim(), $('calc-b').value.trim()];
-  const r = numeros.every(n => /^-?\d+$/.test(n)) ? opera(...numeros.map(BigInt)) : 'Use só números inteiros.';
-  $('calc-saida').value = r === true ? 'verdadeiro' : r === false ? 'falso' : r;
-};
-
 // ---- contato ----
 $('botao-codigo').onclick = e => e.target.select();
 
@@ -197,13 +176,9 @@ const DICAS = {
     'Não deixe eles chegarem perto do chão.',
   ],
   plantador: ['O ogro só anda quando você anda.', 'Plantar não gasta passo. Plante em todo lugar!', 'Na fase 3 aparece outro ogro.'],
-  brainfuck: ['São só oito comandos: > < + - . , [ ]', 'Mude o programa e clique em Executar.'],
-  'astronômica': ['Pode colocar quantos dígitos quiser.', 'O original em C soma dígito por dígito.'],
-  projetos: ['Os jogos abrem aqui mesmo. O resto fica no GitHub.', 'Tem projeto em Go, C, Java, Python e assembly.'],
   contato: ['Manda um oi! Ele responde.', 'Leve o botão para o seu site.'],
   'música': ['Se você parar a música, ela continua parada na próxima visita.', 'A primeira faixa é do Cainan.'],
   'aparência': ['Cada cor é um nível do 100 Chance.', 'Eu gosto do vermelho.'],
-  lixeira: ['Ninguém joga projeto fora de verdade.', 'Coisa antiga, de 2021 e 2022.'],
 };
 const naFrente = () => janelas.filter(j => j.open).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
 const caveira = montaMascote($('dica'), $('fala'), $('fala-leitor'), () => DICAS[naFrente()?.id ?? 'geral']);
