@@ -64,7 +64,7 @@
     <p>A música e os efeitos sonoros são meus. Jogo em <a href="https://github.com/4i6caetano/space-invaders-java">Java</a> feito com <a href="https://github.com/4i6caetano">João Pedro Caetano</a> e <a href="https://github.com/kawancosta1">Kawan Costa</a>.</p>
   </div></dialog>
 
-  <dialog class="janela" id="brainfuck" data-icone="brainfuck" data-pos="170,60"><div class="corpo">
+  <dialog class="janela" id="brainfuck" data-menu="submenu" data-icone="brainfuck" data-pos="170,60"><div class="corpo">
     <label for="bf-fonte">programa.bf</label>
     <textarea id="bf-fonte" rows="6" spellcheck="false">++++++++++[>++++++++++&lt;-]>
 +++++++++++.
@@ -85,7 +85,7 @@
     <p>Refeito em JavaScript a partir do <a href="https://github.com/ItzCrynix/my-brainfuck-interpreter">original em C</a>.</p>
   </div></dialog>
 
-  <dialog class="janela" id="astronômica" data-icone="calculadora" data-pos="200,80"><div class="corpo">
+  <dialog class="janela" id="astronômica" data-menu="submenu" data-icone="calculadora" data-pos="200,80"><div class="corpo">
     <h2>Números astronômicos</h2>
     <input id="calc-a" aria-label="Primeiro número" inputmode="numeric" autocomplete="off" value="299792458000000000000000000000000">
     <input id="calc-b" aria-label="Segundo número" inputmode="numeric" autocomplete="off" value="86400000000000000000000000000001">
@@ -100,8 +100,16 @@
   </div></dialog>
 
   <dialog class="janela" id="projetos" data-icone="pasta" data-pos="230,40"><div class="corpo">
-    <h2>Projetos</h2>
+    <h2>Jogos</h2>
     <ul class="lista">
+      <li><button class="link" data-abre="cem-chance">100 Chance</button><small>Assembly. Labirinto com 100 passos por vida, para o processador do ICMC.</small></li>
+      <li><button class="link" data-abre="space-invaders">Space Invaders</button><small>Java com LibGDX. Também fiz a música e os efeitos sonoros.</small></li>
+      <li><button class="link" data-abre="block-destroyer">Block Destroyer</button><small>Python com pygame. Quebre todos os blocos.</small></li>
+    </ul>
+    <h2>Outros projetos</h2>
+    <ul class="lista" id="repositorios">
+      <li><button class="link" data-abre="brainfuck">brainfuck</button><small>C. Interpretador da linguagem.</small></li>
+      <li><button class="link" data-abre="astronômica">astronômica</button><small>C. Contas com números que não cabem em um int.</small></li>
       <li><a href="https://github.com/ItzCrynix/url-shortener">url-shortener</a><small>Go. API que encurta links, com arquitetura hexagonal.</small></li>
       <li><a href="https://github.com/ItzCrynix/metro-registry-manager">metro-registry-manager</a><small>C. Registros do metrô de São Paulo em arquivos binários, com <a href="https://github.com/kawancosta1">Kawan Costa</a>.</small></li>
       <li><a href="https://github.com/ItzCrynix/CBZ-to-PDF-converter">CBZ-to-PDF-converter</a><small>Python. Transforma mangá em CBZ em PDF.</small></li>
@@ -154,6 +162,6 @@
   <time id="relogio"></time>
 </footer>
 
-<nav id="menu" class="caixa" popover aria-label="Programas"></nav>
+<nav id="menu" class="caixa" popover aria-label="Programas"><nav id="submenu" class="caixa" popover aria-label="Projetos"></nav></nav>
 </body>
 </html>
