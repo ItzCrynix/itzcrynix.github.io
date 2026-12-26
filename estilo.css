@@ -45,7 +45,7 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 
 #cem-chance { width: 360px; } /* 320 de canvas + 40 de moldura */
 #labirinto { width: 100%; }
-#quadra, #invasores { width: 100%; image-rendering: auto; touch-action: none; }
+#quadra, #invasores, #campo { width: 100%; image-rendering: auto; touch-action: none; }
 #block-destroyer, #space-invaders { width: 460px; }
 /* o YouTube exige o player visível, com pelo menos 200x200 */
 #tocador { position: absolute; top: 16px; right: 16px; z-index: 9000; width: 226px; box-shadow: 6px 6px 0 #0007; animation: chega .35s steps(6); }
@@ -114,7 +114,7 @@ button:not(#dica):active, #menu a:active, #icones button:active span { backgroun
 /* celular em pé ou deitado: uma janela por vez, na tela toda */
 @media (max-width: 560px), (max-height: 480px) {
   .janela { inset: 0 !important; width: auto !important; max-width: none; height: 100%; }
-  #labirinto, #quadra, #invasores { width: min(100%, (100dvh - 118px) * 4 / 3); margin: 0 auto; } /* 118: barras e bordas */
+  #labirinto, #quadra, #invasores, #campo { width: min(100%, (100dvh - 118px) * 4 / 3); margin: 0 auto; } /* 118: barras e bordas */
   #abertas { display: none; }
   #barra .botao { padding-inline: 6px; }
   #relogio { margin-left: auto; }
@@ -124,8 +124,8 @@ button:not(#dica):active, #menu a:active, #icones button:active span { backgroun
 @media (max-width: 640px) { #submenu { left: 24px; width: min(300px, 100% - 24px); box-shadow: -6px 0 0 #0007; } }
 @media (max-width: 359px) { #relogio { display: none; } }
 @media (max-height: 480px) {
-  :is(#cem-chance, #block-destroyer) .corpo { grid-template-columns: 1fr auto; align-items: center; }
-  :is(#cem-chance, #block-destroyer) p { grid-column: 1 / -1; }
+  :is(#cem-chance, #block-destroyer, #plantador) .corpo { grid-template-columns: 1fr auto; align-items: center; }
+  :is(#cem-chance, #block-destroyer, #plantador) p { grid-column: 1 / -1; }
   #dificuldades { flex-direction: column; }
   #temas { grid-template-columns: repeat(4, 1fr); }
   #tocador { inset: 8px auto auto 130px; }

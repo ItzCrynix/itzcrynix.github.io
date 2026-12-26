@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {brainfuck} from './js/brainfuck.js';
 import {novoJogo, tecla} from './js/cem-chance.js';
 import {novaPartida, tick} from './js/block-destroyer.js';
+import * as plantador from './js/plantador.js';
 import * as invasores from './js/space-invaders.js';
 
 // brainfuck
@@ -103,6 +104,27 @@ for (const dificuldade of [0, 1, 2]) {
     assert.equal(f.fim, 'perdeu');
     assert.equal(f.vidas === 0, vidas === 1);
   }
+}
+
+// O Plantador de Árvores: um robô que varre o campo plantando zera as seis fases
+{
+  let p = plantador.novaFase();
+  const joga = k => p = plantador.tecla(p, k);
+  joga(' ');
+  joga(' '); // não planta duas vezes no mesmo lugar
+  assert.equal(p.arvores.size, 1);
+  joga('w'); // parede: o herói não sai do campo
+  assert.deepEqual(p.heroi, {x: 0, y: 0});
+  for (let i = 0; !p.venceu; i++) {
+    assert.ok(i < 1e6, `preso na fase ${p.fase}`);
+    assert.equal(p.ogros.length, p.fase < 3 ? 1 : 2);
+    joga(' ');
+    const {x, y} = p.heroi, volta = Math.floor(i / 182) % 2;
+    joga(y % 2 ? (x ? 'a' : volta ? 'w' : 's') : x < 13 ? 'd' : volta ? 'w' : 's');
+  }
+  assert.deepEqual([p.fase, p.arvores.size], [6, 140]);
+  joga('r');
+  assert.deepEqual([p.fase, p.recorde], [1, 140]);
 }
 
 console.log('tudo certo');
