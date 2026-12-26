@@ -16,6 +16,15 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: var(--titulo); }
 canvas { display: block; image-rendering: pixelated; }
+/* barra de rolagem */
+::-webkit-scrollbar { width: 18px; }
+::-webkit-scrollbar-track { background: #000; border-left: 2px solid var(--tinta); }
+::-webkit-scrollbar-thumb { background: var(--titulo); border: solid var(--tinta); border-width: 2px 0 2px 2px; }
+::-webkit-scrollbar-thumb:hover { background: #ffd21f; }
+::-webkit-scrollbar-button:single-button { display: block; height: 18px; border-left: 2px solid var(--tinta); background: var(--papel) center / 16px no-repeat; }
+::-webkit-scrollbar-button:single-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='white' d='M3 2h2v1H3zM2 3h4v1H2zM1 4h6v1H1z'/%3E%3C/svg%3E"); }
+::-webkit-scrollbar-button:single-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='white' d='M1 3h6v1H1zM2 4h4v1H2zM3 5h2v1H3z'/%3E%3C/svg%3E"); }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-color: var(--titulo) #000; } } /* Firefox */
 :focus-visible { outline: 3px solid #ffd21f; outline-offset: 1px; }
 
 .caixa, .botao, .janela { background: var(--papel); border: 3px solid var(--tinta); }
@@ -100,7 +109,7 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 #menu [popovertarget]::after { content: '>'; margin-left: auto; }
 #menu [aria-expanded=true] { background: var(--titulo); color: #000; }
 #menu canvas { width: 32px; height: 32px; padding: 4px; background: #000; }
-#abertas { flex: 1; display: flex; gap: 6px; overflow: auto hidden; }
+#abertas { flex: 1; display: flex; gap: 6px; overflow: auto hidden; scrollbar-width: none; }
 #abertas button { white-space: nowrap; }
 #relogio { align-self: center; padding: 0 6px; }
 
@@ -128,9 +137,9 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 button:not(#dica):active, #menu a:active, #icones button:active span { background: #ffd21f; color: #000; }
 #icones button:active { background: none; }
 
-/* celular em pé ou deitado: uma janela por vez, na tela toda */
+/* celular em pé ou deitado: a janela ocupa a largura toda, e a altura só se precisar */
 @media (max-width: 560px), (max-height: 480px) {
-  .janela { inset: 0 !important; width: auto !important; max-width: none; height: 100%; }
+  .janela { inset: 0 0 auto !important; width: auto !important; max-width: none; }
   #labirinto, #quadra, #invasores, #campo { width: min(100%, (100dvh - 118px) * 4 / 3); margin: 0 auto; } /* 118: barras e bordas */
   #campo { width: min(100%, (100dvh - 118px) * 16 / 15); }
   #abertas { display: none; }
