@@ -50,9 +50,18 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #quadra, #invasores, #campo { width: 100%; image-rendering: auto; touch-action: none; }
 #block-destroyer, #space-invaders { width: 460px; }
 /* o YouTube exige o player visível, com pelo menos 200x200 */
-#tocador { position: absolute; top: 16px; right: 16px; z-index: 9000; width: 226px; box-shadow: 6px 6px 0 #0007; animation: chega .35s steps(6); }
+#tocador { position: absolute; top: 16px; right: 16px; z-index: 9000; width: 246px; box-shadow: 6px 6px 0 #0007; animation: chega .35s steps(6); }
 #tocador iframe:not([hidden]) { display: block; width: 100%; height: 200px; border: 0; background: #000; }
-#tocador div { display: flex; align-items: center; gap: 4px; padding: 4px; }
+#tocador div { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 6px; }
+#tocador time { min-width: 34px; font-size: 15.3px; }
+#tocador time:last-child { text-align: right; }
+#tocador input { --barra: linear-gradient(var(--titulo) 0 0) 0 50% / var(--passou, 0%) 4px, linear-gradient(#666 0 0) 50% / 100% 4px; flex: 1; min-width: 0; height: 24px; margin: 0; appearance: none; background: var(--barra); background-repeat: no-repeat; cursor: pointer; }
+#tocador input::-webkit-slider-thumb { appearance: none; width: 10px; height: 14px; background: var(--tinta); }
+#tocador input::-moz-range-thumb { width: 10px; height: 14px; border: 0; border-radius: 0; background: var(--tinta); }
+#tocador div button:not(.fecha) { width: 46px; height: 32px; border: 0; }
+#tocador.tocando .tocar, #tocador:not(.tocando) .pausar, .som[aria-pressed=true] .corte, .som[aria-pressed=false] .ondas { display: none; }
+svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColor; shape-rendering: crispEdges; pointer-events: none; }
+.volta svg { scale: -1 1; }
 #tocador span { flex: 1; overflow: hidden; font-size: 15.3px; white-space: nowrap; text-overflow: ellipsis; }
 @keyframes chega { from { transform: translateX(260px); } }
 #faixas { display: grid; gap: 4px; }
@@ -84,7 +93,6 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #menu canvas { width: 32px; height: 32px; padding: 4px; background: #000; }
 #abertas { flex: 1; display: flex; gap: 6px; overflow: auto hidden; }
 #abertas button { white-space: nowrap; }
-#som { white-space: nowrap; }
 #relogio { align-self: center; padding: 0 6px; }
 
 #mascote { position: absolute; right: 20px; bottom: 6px; z-index: 8000; pointer-events: none; display: flex; align-items: flex-end; gap: 12px; }
@@ -128,6 +136,7 @@ button:not(#dica):active, #menu a:active, #icones button:active span { backgroun
   :is(#cem-chance, #plantador) .corpo { grid-template-columns: 1fr auto; align-items: center; }
   :is(#cem-chance, #plantador) p { grid-column: 1 / -1; }
   #temas { grid-template-columns: repeat(4, 1fr); }
-  #tocador { inset: 8px auto auto 130px; }
+  #tocador { inset: 4px auto auto 130px; }
+  #tocador div { padding-block: 1px; }
   #fala { max-width: 180px; }
 }

@@ -12,6 +12,8 @@ HTML, CSS e módulos JavaScript, sem build nem dependências:
 python3 -m http.server
 ```
 
+Esse servidor não pula trechos de áudio: arrastar a barra do player volta a música ao começo. No GitHub Pages funciona.
+
 ## Testar
 
 ```bash

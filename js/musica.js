@@ -18,51 +18,93 @@ const YOUTUBE = 'https://www.youtube-nocookie.com';
 const VOLUME = 30; // de 0 a 100
 const ACABOU = 0;
 
-export function montaMusica(cartao, lista, botaoSom) {
-  const tela = cartao.querySelector('iframe'), titulo = cartao.querySelector('span');
-  const [proxima, fecha] = cartao.querySelectorAll('button');
+const relogio = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+export function montaMusica(cartao, lista) {
+  const acha = seletor => cartao.querySelector(seletor);
+  const tela = acha('iframe'), barra = acha('input'), botaoToca = acha('.toca'), [passou, falta] = cartao.querySelectorAll('time');
   const faixa = new Audio();
   faixa.volume = VOLUME / 100;
   faixa.muted = mudo;
-  let atual = 0, falhas = 0, pronto = false;
+  let atual = 0, falhas = 0, pronto = false, tocando = false, tempo = 0, duracao = 0;
   const manda = msg => tela.contentWindow.postMessage(JSON.stringify(msg), YOUTUBE);
-  const comando = (func, ...args) => manda({event: 'command', func, args});
+  const comando = (func, ...args) => pronto && manda({event: 'command', func, args});
+  const ehArquivo = () => tela.hidden;
+
+  function mostraTempo(t, d) {
+    [tempo, duracao] = [t, d || 0];
+    barra.max = duracao || 1;
+    barra.value = tempo;
+    barra.style.setProperty('--passou', `${duracao ? tempo / duracao * 100 : 0}%`);
+    barra.ariaValueText = passou.textContent = relogio(tempo);
+    falta.textContent = '-' + relogio(Math.max(0, duracao - tempo));
+  }
+  function mostraTocando(sim) {
+    tocando = sim;
+    botaoToca.ariaLabel = sim ? 'Pausar' : 'Tocar';
+    cartao.classList.toggle('tocando', sim);
+  }
 
   function toca(i) {
-    atual = i % MUSICAS.length;
+    atual = (i + MUSICAS.length) % MUSICAS.length;
     const [id, nome] = MUSICAS[atual];
-    const arquivo = id.endsWith('.mp3');
     faixa.pause();
-    tela.hidden = arquivo;
-    if (arquivo) {
-      if (pronto) comando('pauseVideo');
+    tela.hidden = id.endsWith('.mp3');
+    if (ehArquivo()) {
+      comando('pauseVideo');
       faixa.src = id;
       faixa.play().catch(() => {}); // o erro de verdade chega em onerror
     } else if (pronto) comando('loadVideoById', id);
     else tela.src = `${YOUTUBE}/embed/${id}?enablejsapi=1&autoplay=1&mute=${+mudo}&origin=${location.origin}`;
-    titulo.textContent = nome;
+    acha('span').textContent = nome;
     cartao.hidden = false;
     localStorage.musica = '';
+    mostraTocando(false); // até a faixa nova começar
+    mostraTempo(0, 0);
     [...lista.children].forEach((b, n) => b.ariaCurrent = n === atual);
+  }
+  function escolhe(i) {
+    falhas = 0;
+    toca(i);
+  }
+  function para() {
+    localStorage.musica = 'parada'; // vale para a próxima visita
+    faixa.pause();
+    comando('pauseVideo');
   }
 
   lista.append(...MUSICAS.map(([, nome], i) => {
     const b = document.createElement('button');
     b.className = 'botao';
     b.textContent = nome;
-    b.onclick = () => { falhas = 0; toca(i); };
+    b.onclick = () => escolhe(i);
     return b;
   }));
-  proxima.onclick = () => { falhas = 0; toca(atual + 1); };
-  fecha.onclick = () => {
+  acha('.volta').onclick = () => escolhe(atual - 1);
+  acha('.avanca').onclick = () => escolhe(atual + 1);
+  botaoToca.onclick = () => {
+    if (tocando) return para();
+    localStorage.musica = '';
+    if (ehArquivo()) faixa.play().catch(() => {});
+    else comando('playVideo');
+  };
+  acha('.fecha').onclick = () => {
+    para();
     cartao.hidden = true;
-    localStorage.musica = 'parada'; // vale para a próxima visita
-    faixa.pause();
-    if (pronto) comando('pauseVideo');
+  };
+  barra.oninput = () => {
+    if (ehArquivo()) faixa.currentTime = barra.value;
+    else comando('seekTo', +barra.value, true);
+    mostraTempo(+barra.value, duracao);
   };
 
   const pulaFalha = () => ++falhas < MUSICAS.length && toca(atual + 1);
-  faixa.onplaying = () => falhas = 0;
+  faixa.onplaying = () => {
+    falhas = 0;
+    mostraTocando(true);
+  };
+  faixa.onpause = () => ehArquivo() && mostraTocando(false);
+  faixa.ontimeupdate = () => ehArquivo() && mostraTempo(faixa.currentTime, faixa.duration);
   faixa.onended = () => toca(atual + 1);
   faixa.onerror = pulaFalha;
 
@@ -73,20 +115,21 @@ export function montaMusica(cartao, lista, botaoSom) {
     comando('addEventListener', 'onError');
     comando('setVolume', VOLUME);
     comando(mudo ? 'mute' : 'unMute');
-    if (cartao.hidden || tela.hidden) comando('pauseVideo'); // fechou ou trocou enquanto carregava
+    if (localStorage.musica === 'parada' || ehArquivo()) comando('pauseVideo'); // parou ou trocou enquanto carregava
   };
   addEventListener('message', e => {
-    if (e.origin !== YOUTUBE || e.source !== tela.contentWindow) return;
+    if (e.origin !== YOUTUBE || e.source !== tela.contentWindow || ehArquivo()) return;
     const {event, info} = JSON.parse(e.data);
-    if (tela.hidden) return; // tocando um arquivo
     if (event === 'onError') pulaFalha(); // vídeo fora do ar
-    if (event !== 'infoDelivery') return;
-    if (info?.playerState === 1) falhas = 0;
-    if (info?.playerState === ACABOU) toca(atual + 1);
+    if (event !== 'infoDelivery' || !info) return;
+    if (info.playerState === 1) falhas = 0;
+    if (info.playerState !== undefined) mostraTocando([1, 3].includes(info.playerState)); // 3: carregando um trecho
+    if (info.currentTime !== undefined || info.duration) mostraTempo(info.currentTime ?? tempo, info.duration ?? duracao);
+    if (info.playerState === ACABOU) toca(atual + 1);
   });
-  botaoSom.addEventListener('click', () => {
+  addEventListener('mudo', () => {
     faixa.muted = mudo;
-    if (pronto) comando(mudo ? 'mute' : 'unMute');
+    comando(mudo ? 'mute' : 'unMute');
   });
 
   // O navegador só deixa tocar depois do primeiro clique ou tecla. Em tela pequena, só pela janela de música ou pelo jogo.
