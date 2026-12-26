@@ -6,7 +6,7 @@ import {montaSpaceInvaders} from './space-invaders.js';
 import {montaPlantador} from './plantador.js';
 import {montaMascote} from './mascote.js';
 import {montaFundo, paredes} from './fundo.js';
-import {montaSom, som} from './som.js';
+import {montaSom, mudo, som} from './som.js';
 import {montaMusica} from './musica.js';
 
 const $ = id => document.getElementById(id);
@@ -181,7 +181,8 @@ const DICAS = {
   'aparência': ['Cada cor é um nível do 100 Chance.', 'Eu gosto do vermelho.'],
 };
 const naFrente = () => janelas.filter(j => j.open).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
-const caveira = montaMascote($('dica'), $('fala'), $('fala-leitor'), () => DICAS[naFrente()?.id ?? 'geral']);
+const caveira = montaMascote($('dica'), $('fala'), $('fala-leitor'), () => DICAS[naFrente()?.id ?? 'geral'],
+  () => !mudo && $('tocador').classList.contains('tocando'));
 
 const acertaRelogio = () => $('relogio').textContent = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
 acertaRelogio();

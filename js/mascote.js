@@ -26,12 +26,13 @@ const QUADRO = 120; // ms por quadro
 const LETRA = 22; // ms por letra da fala
 const LEITURA = 4000 / QUADRO; // o balão some 4 s depois da última letra
 const SONO = 25000 / QUADRO; // dorme depois de 25 s sem ninguém mexer com ela
+const SILENCIO = 5000 / QUADRO; // e não cochila na troca de faixa
 
-// `dicas` devolve a lista do momento
-export function montaMascote(botao, balao, leitor, dicas) {
+// `dicas` devolve a lista do momento; `temMusica`, se há música para dançar
+export function montaMascote(botao, balao, leitor, dicas, temMusica) {
   const canvas = botao.firstElementChild, ctx = canvas.getContext('2d');
   const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
-  let quadro = 0, humor = 'normal', ate = 0, ultima = 0, texto = '', ditas = 0, cliques = [];
+  let quadro = 0, humor = 'normal', ate = 0, ultima = 0, texto = '', ditas = 0, cliques = [], danca = false, dancou = -SILENCIO;
 
   function fica(novo, ms) {
     humor = novo;
@@ -62,6 +63,7 @@ export function montaMascote(botao, balao, leitor, dicas) {
   }
 
   function rosto() {
+    if (humor === 'normal' && danca && quadro % 32 < 16) return 'feliz';
     if (humor === 'normal' && quadro % 30 === 0) return 'piscando';
     return humor;
   }
@@ -75,14 +77,17 @@ export function montaMascote(botao, balao, leitor, dicas) {
       ctx.fillStyle = CORES[c];
       ctx.fillRect(x, y, 1, 1);
     }));
-    botao.dataset.humor = humor === 'normal' && ditas < texto.length ? 'falando' : humor;
+    botao.dataset.humor = humor !== 'normal' ? humor : ditas < texto.length ? 'falando' : danca ? 'dancando' : humor;
   }
 
   function avanca() {
     quadro++;
     if (texto && quadro - ultima > LEITURA) diz('');
-    if (humor !== 'dormindo' && quadro > ate) humor = 'normal';
-    if (humor === 'normal' && quadro - ultima > SONO) {
+    danca = temMusica();
+    if (danca) dancou = quadro;
+    if (danca && humor === 'dormindo') diz('');
+    if ((danca || humor !== 'dormindo') && quadro > ate) humor = 'normal';
+    if (humor === 'normal' && quadro - ultima > SONO && quadro - dancou > SILENCIO) {
       humor = 'dormindo';
       diz('zzz...');
       ditas = texto.length;
