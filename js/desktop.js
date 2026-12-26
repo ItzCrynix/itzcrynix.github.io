@@ -3,6 +3,7 @@ import {TELAS} from './telas.js';
 import {brainfuck} from './brainfuck.js';
 import {montaCemChance} from './cem-chance.js';
 import {montaBlockDestroyer} from './block-destroyer.js';
+import {montaSpaceInvaders} from './space-invaders.js';
 import {montaMascote} from './mascote.js';
 import {montaFundo} from './fundo.js';
 import {montaAreia} from './areia.js';
@@ -137,7 +138,8 @@ $('calc-operacoes').onclick = e => {
 
 // ---- som, música, areia, mascote e relógio ----
 montaSom($('som'));
-montaMusica($('tocador'), $('faixas'), $('som'));
+const tocaTema = montaMusica($('tocador'), $('faixas'), $('som'));
+montaSpaceInvaders($('invasores'), tocaTema);
 montaAreia($('areia'), mesa);
 
 montaMascote($('dica'), $('fala'), $('fala-leitor'), [
@@ -148,7 +150,7 @@ montaMascote($('dica'), $('fala'), $('fala-leitor'), [
   'Troque a cor do sistema em aparência.',
   'Escreva seu próprio programa no brainfuck.',
   'Clique na mesa e segure. É ouro de verdade.',
-  'As músicas ficam no menu Iniciar.',
+  'A música do Space Invaders foi o Cainan que fez.',
   'As janelas arrastam pela barra de título.',
   'A lixeira guarda projetos de 2021.',
 ]);

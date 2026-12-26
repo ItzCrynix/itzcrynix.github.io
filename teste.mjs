@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {brainfuck} from './js/brainfuck.js';
 import {novoJogo, tecla} from './js/cem-chance.js';
 import {novaPartida, tick} from './js/block-destroyer.js';
+import * as invasores from './js/space-invaders.js';
 import {novaAreia} from './js/areia.js';
 import {corredores, proximaCelula} from './js/fundo.js';
 import {TELAS} from './js/telas.js';
@@ -78,6 +79,33 @@ for (const dificuldade of [0, 1, 2]) {
   };
   assert.equal(joga(true), 'venceu');
   assert.equal(joga(false), 'perdeu');
+}
+
+// Space Invaders
+{
+  const p = invasores.novaFase();
+  assert.equal(p.aliens.length, 24);
+  while (p.aliens.length === 24) invasores.tick(p, 0, true);
+  assert.deepEqual([p.pontos, p.velocidade, p.tiro], [100, 340, null]);
+
+  // persegue a coluna mais baixa: limpa as duas fases (vidas de sobra, porque o robô não desvia)
+  for (const nivel of [1, 2]) {
+    const f = invasores.novaFase(nivel, 99);
+    for (let i = 0; !f.fim; i++) {
+      assert.ok(i < 1e5, 'fase sem fim');
+      const alvo = f.aliens.at(-1)?.x ?? f.x;
+      invasores.tick(f, Math.sign(alvo - f.x), true);
+    }
+    assert.deepEqual([f.fim, f.pontos], ['passou', 2400]);
+  }
+
+  // sem atirar, perde: pelas bombas ou porque os aliens chegam
+  for (const vidas of [1, 1e4]) {
+    const f = invasores.novaFase(1, vidas);
+    while (!f.fim) invasores.tick(f, 0, false);
+    assert.equal(f.fim, 'perdeu');
+    assert.equal(f.vidas === 0, vidas === 1);
+  }
 }
 
 // areia: cai, empilha sem sobrepor e para
