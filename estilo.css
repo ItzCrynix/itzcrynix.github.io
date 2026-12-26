@@ -121,10 +121,16 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 #dica[data-humor=feliz] canvas { animation: quica .45s ease-in-out infinite; }
 #dica[data-humor=falando] canvas { animation: quica .36s ease-in-out infinite; }
 #dica[data-humor=bravo] canvas { animation: treme .12s linear infinite; }
+#dica[data-humor=dancando] canvas { animation: danca 1s ease-in-out infinite; }
 #dica[data-humor=dormindo] canvas { animation-duration: 4s; }
 :is(button, a):hover > canvas[data-icone] { animation: quica .4s ease-in-out infinite; }
 @keyframes respira { 50% { transform: scale(1.04, .95); } }
 @keyframes quica { 50% { transform: translateY(-5px) scale(.97, 1.04); } }
+@keyframes danca {
+  0%, 50%, 100% { transform: scale(1.06, .9); }
+  25% { transform: translateY(-5px) rotate(-9deg); }
+  75% { transform: translateY(-5px) rotate(9deg); }
+}
 @keyframes treme { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { #dica canvas, [data-icone], #tocador span { animation: none !important; } }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -145,7 +151,7 @@ button:not(#dica):active, #menu a:active, #icones button:active span { backgroun
   #abertas { display: none; }
   #barra .botao { padding-inline: 6px; }
   #relogio { margin-left: auto; }
-  #mascote { right: 4px; bottom: 2px; gap: 6px; }
+  #mascote { right: 9px; bottom: 2px; gap: 6px; }
   #dica canvas { width: 48px; height: 48px; }
   #fala { max-width: 200px; min-height: 0; margin-bottom: 20px; padding: 5px 8px; font-size: 15.3px; }
   #tocador, #tocador > div { flex: 1; }
