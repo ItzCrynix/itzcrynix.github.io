@@ -44,7 +44,7 @@
     </div>
   </div></dialog>
 
-  <dialog class="janela" id="cem-chance" data-icone="caveira" data-pos="230,24"><div class="corpo">
+  <dialog class="janela" id="cem-chance" data-menu="submenu" data-icone="caveira" data-pos="230,24"><div class="corpo">
     <canvas id="labirinto" width="320" height="240" tabindex="0" role="img" aria-label="Jogo 100 Chance. Ande com WASD ou setas, e use 0 para continuar."></canvas>
     <div class="controles" id="labirinto-controles">
       <button value="1">1</button><button value="w" aria-label="Cima">▲&#xFE0E;</button><button value="2">2</button>
@@ -55,19 +55,19 @@
     <p>Jogo em <a href="https://github.com/ItzCrynix/100-chance-assembly-game">assembly</a> feito com <a href="https://github.com/luis-antoniosi">Luís Antoniosi</a>, <a href="https://github.com/4i6caetano">João Pedro Caetano</a> e <a href="https://github.com/fabiosantos077">Fábio dos Santos</a>.</p>
   </div></dialog>
 
-  <dialog class="janela" id="block-destroyer" data-icone="bloco" data-pos="220,30"><div class="corpo">
+  <dialog class="janela" id="block-destroyer" data-menu="submenu" data-icone="bloco" data-pos="220,30"><div class="corpo">
     <canvas id="quadra" width="640" height="480" tabindex="0" role="img" aria-label="Jogo Block Destroyer. No menu, setas trocam a dificuldade e Enter joga. Mexa a raquete com A e D ou setas."></canvas>
     <p>Troque a dificuldade com ← e → e clique em Jogar. Mexa com A e D ou setas. No celular, toque na dificuldade para trocar e arraste o dedo para mexer.</p>
     <p>Jogo em <a href="https://github.com/ItzCrynix/INI42-Atari-Breakout">pygame</a> feito com Paulo Henrique Felipe.</p>
   </div></dialog>
 
-  <dialog class="janela" id="space-invaders" data-icone="invasor" data-pos="260,20"><div class="corpo">
+  <dialog class="janela" id="space-invaders" data-menu="submenu" data-icone="invasor" data-pos="260,20"><div class="corpo">
     <canvas id="invasores" width="640" height="480" tabindex="0" role="img" aria-label="Jogo Space Invaders. Enter começa, A e D ou setas movem, espaço atira."></canvas>
     <p>Enter ou toque começa. Mexa com A e D ou setas e atire com espaço, shift ou clique. No celular, segure e arraste o dedo.</p>
     <p>A <a href="https://youtu.be/qQphiCgt6tA">música</a> e os efeitos sonoros são meus. Jogo em <a href="https://github.com/4i6caetano/space-invaders-java">Java</a> feito com <a href="https://github.com/4i6caetano">João Pedro Caetano</a> e <a href="https://github.com/kawancosta1">Kawan Costa</a>.</p>
   </div></dialog>
 
-  <dialog class="janela" id="plantador" data-icone="arvore" data-pos="290,16"><div class="corpo">
+  <dialog class="janela" id="plantador" data-menu="submenu" data-icone="arvore" data-pos="290,16"><div class="corpo">
     <canvas id="campo" width="512" height="480" tabindex="0" role="img" aria-label="Jogo O Plantador de Árvores. Ande com WASD ou setas, plante com espaço e recomece com R."></canvas>
     <div class="controles" id="campo-controles">
       <button value="r" aria-label="Recomeçar a fase">R</button><button value="w" aria-label="Cima">▲&#xFE0E;</button><button value=" " aria-label="Plantar">+</button>
@@ -77,7 +77,7 @@
     <p>Meu jogo em <a href="https://github.com/ItzCrynix/Jogo-Javascript">JavaScript</a>, de 2022. Herói, ogro e gramado vêm do tutorial da <a href="https://github.com/lostdecade/simple_canvas_game">Lost Decade Games</a>.</p>
   </div></dialog>
 
-  <dialog class="janela" id="brainfuck" data-menu="submenu" data-icone="brainfuck" data-pos="170,60"><div class="corpo">
+  <dialog class="janela" id="brainfuck" data-menu="" data-icone="brainfuck" data-pos="170,60"><div class="corpo">
     <label for="bf-fonte">programa.bf</label>
     <textarea id="bf-fonte" rows="6" spellcheck="false">++++++++++[>++++++++++&lt;-]>
 +++++++++++.
@@ -98,7 +98,7 @@
     <p>Refeito em JavaScript a partir do <a href="https://github.com/ItzCrynix/my-brainfuck-interpreter">original em C</a>.</p>
   </div></dialog>
 
-  <dialog class="janela" id="astronômica" data-menu="submenu" data-icone="calculadora" data-pos="200,80"><div class="corpo">
+  <dialog class="janela" id="astronômica" data-menu="" data-icone="calculadora" data-pos="200,80"><div class="corpo">
     <h2>Números astronômicos</h2>
     <input id="calc-a" aria-label="Primeiro número" inputmode="numeric" autocomplete="off" value="299792458000000000000000000000000">
     <input id="calc-b" aria-label="Segundo número" inputmode="numeric" autocomplete="off" value="86400000000000000000000000000001">
@@ -121,7 +121,7 @@
       <li><button class="link" data-abre="plantador">O Plantador de Árvores</button><small>JavaScript, 2022. Plante antes que o ogro destrua tudo.</small></li>
     </ul>
     <h2>Outros projetos</h2>
-    <ul class="lista" id="repositorios">
+    <ul class="lista">
       <li><button class="link" data-abre="brainfuck">brainfuck</button><small>C. Interpretador da linguagem.</small></li>
       <li><button class="link" data-abre="astronômica">astronômica</button><small>C. Contas com números que não cabem em um int.</small></li>
       <li><a href="https://github.com/ItzCrynix/url-shortener">url-shortener</a><small>Go. API que encurta links, com arquitetura hexagonal.</small></li>
