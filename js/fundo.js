@@ -93,7 +93,8 @@ export function montaFundo(canvas, mesa) {
   if (!parado) {
     const anima = agora => {
       if (agora - antes < 30) return requestAnimationFrame(anima); // uns 30 quadros por segundo bastam
-      lentos = agora - antes > 150 ? lentos + 1 : 0;
+      const demora = agora - antes;
+      lentos = demora > 150 && demora < 900 ? lentos + 1 : 0; // 1 por segundo é o navegador poupando uma janela de fundo
       parado = lentos > 4; // pesado demais para este aparelho: o labirinto fica reto
       antes = agora;
       pinta(agora);
