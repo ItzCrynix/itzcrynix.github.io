@@ -89,8 +89,8 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 #iniciar { display: flex; align-items: center; gap: 8px; }
 #iniciar canvas { width: 24px; height: 24px; background: #000; }
 #menu, #submenu { position: fixed; inset: auto auto 42px 0; width: 270px; max-height: calc(100% - 42px); padding: 5px; color: inherit; box-shadow: 6px -6px 0 #0007; }
-#submenu { left: 270px; width: 370px; }
-#menu button, #menu a { display: flex; align-items: center; gap: 12px; width: 100%; padding: 4px 6px; border: 0; background: none; color: inherit; text-align: left; text-decoration: none; }
+#submenu { left: 270px; }
+#menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 4px 6px; border: 0; background: none; color: inherit; text-align: left; }
 #menu [popovertarget]::after { content: '>'; margin-left: auto; }
 #menu [aria-expanded=true] { background: var(--titulo); color: #000; }
 #menu canvas { width: 32px; height: 32px; padding: 4px; background: #000; }
@@ -107,7 +107,7 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 #dica[data-humor=falando] canvas { animation: quica .36s ease-in-out infinite; }
 #dica[data-humor=bravo] canvas { animation: treme .12s linear infinite; }
 #dica[data-humor=dormindo] canvas { animation-duration: 4s; }
-#menu a:hover > canvas, button:hover > canvas[data-icone] { animation: quica .4s ease-in-out infinite; }
+button:hover > canvas[data-icone] { animation: quica .4s ease-in-out infinite; }
 @keyframes respira { 50% { transform: scale(1.04, .95); } }
 @keyframes quica { 50% { transform: translateY(-5px) scale(.97, 1.04); } }
 @keyframes treme { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
@@ -116,10 +116,10 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 
 /* por último, para valer sobre o fundo de cada botão */
 @media (hover: hover) {
-  button:not(#dica):hover, #menu a:hover, #icones button:hover span { background: var(--titulo); color: #000; }
+  button:not(#dica):hover, #icones button:hover span { background: var(--titulo); color: #000; }
   #icones button:hover { background: none; }
 }
-button:not(#dica):active, #menu a:active, #icones button:active span { background: #ffd21f; color: #000; }
+button:not(#dica):active, #icones button:active span { background: #ffd21f; color: #000; }
 #icones button:active { background: none; }
 
 /* celular em pé ou deitado: uma janela por vez, na tela toda */

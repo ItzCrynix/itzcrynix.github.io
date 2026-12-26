@@ -92,16 +92,12 @@ for (const j of janelas) {
     b.setAttribute('popovertarget', 'submenu');
     b.onclick = som.clica;
   }
-  $(j.dataset.menu ?? 'menu').append(b);
+  $(j.dataset.menu ?? 'menu')?.append(b); // data-menu vazio: só aparece na janela de projetos
 }
 $('icones').append(atalho($('leia-me')));
 
-// o submenu junta os programas, os links do GitHub e a janela com a lista toda
-$('submenu').append(...[...$('repositorios').querySelectorAll('li > a')].map(a => {
-  const link = a.cloneNode();
-  link.innerHTML = `<canvas data-icone="doc" width="8" height="8"></canvas><span>${a.textContent}</span>`;
-  return link;
-}), atalho($('projetos')));
+// o submenu tem os jogos; o resto fica na janela com a lista toda
+$('submenu').append(atalho($('projetos')));
 $('submenu').lastElementChild.lastElementChild.textContent = 'ver todos';
 $('menu').onclick = e => e.target.closest('[popovertarget]') || $('menu').hidePopover();
 $('iniciar').onclick = som.clica;
