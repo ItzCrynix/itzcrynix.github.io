@@ -26,7 +26,7 @@ function comentaTroca() {
   const j = naFrente();
   if (j === focada) return;
   focada = j;
-  if (j?.offsetWidth !== mesa.clientWidth) falaDica(); // em tela cheia, no celular, ela está escondida atrás
+  if (j.offsetWidth !== mesa.clientWidth) caveira.comenta(); // em tela cheia, no celular, ela está escondida atrás
 }
 
 function move(j, x, y) {
@@ -82,9 +82,10 @@ for (const j of janelas) {
   };
   j.onclose = () => {
     atualizaBarra();
-    comentaTroca();
+    focada = naFrente(); // fechar não pede comentário, só tira a dica que ficou velha
+    caveira.cala();
   };
-  j.addEventListener('pointerdown', () => foca(j));
+  j.addEventListener('pointerdown', e => e.target.closest('header button') || foca(j));
 
   const b = atalho(j);
   if (j.id === 'projetos') { // no menu ele é uma pasta, que abre ao lado
@@ -209,7 +210,7 @@ const DICAS = {
   lixeira: ['Ninguém joga projeto fora de verdade.', 'Coisa antiga, de 2021 e 2022.'],
 };
 const naFrente = () => janelas.filter(j => j.open).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
-const falaDica = montaMascote($('dica'), $('fala'), $('fala-leitor'), () => DICAS[naFrente()?.id ?? 'geral']);
+const caveira = montaMascote($('dica'), $('fala'), $('fala-leitor'), () => DICAS[naFrente()?.id ?? 'geral']);
 
 const acertaRelogio = () => $('relogio').textContent = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
 acertaRelogio();
