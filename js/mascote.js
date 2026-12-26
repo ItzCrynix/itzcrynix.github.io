@@ -25,10 +25,11 @@ const CORES = {'#': '#fff', r: '#f00', _: '#000'};
 const QUADRO = 120; // ms por quadro
 const SONO = 25000 / QUADRO; // dorme depois de 25 s sem ninguém mexer com ela
 
+// `dicas` devolve a lista do momento
 export function montaMascote(botao, balao, leitor, dicas) {
   const canvas = botao.firstElementChild, ctx = canvas.getContext('2d');
   const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
-  let quadro = 0, humor = 'normal', ate = 0, ultima = 0, texto = '', ditas = 0, dica = 0, cliques = [];
+  let quadro = 0, humor = 'normal', ate = 0, ultima = 0, texto = '', ditas = 0, cliques = [];
 
   function fica(novo, ms) {
     humor = novo;
@@ -77,6 +78,12 @@ export function montaMascote(botao, balao, leitor, dicas) {
     pinta();
   }
 
+  function falaDica() {
+    const lista = dicas();
+    diz(lista[0]);
+    lista.push(lista.shift()); // da próxima vez, a seguinte
+  }
+
   botao.onpointerenter = () => {
     if (humor === 'dormindo') {
       fica('surpreso', 700);
@@ -99,7 +106,7 @@ export function montaMascote(botao, balao, leitor, dicas) {
     }
     fica('surpreso', 300);
     som.pula();
-    diz(dicas[dica++ % dicas.length]);
+    falaDica();
     if (!semMovimento.matches) canvas.animate([
       {transform: 'none'},
       {transform: 'scale(1.3, .65)', offset: .15}, // achata
@@ -113,4 +120,9 @@ export function montaMascote(botao, balao, leitor, dicas) {
   diz('Oi! Clica em mim para uma dica.');
   pinta();
   setInterval(avanca, QUADRO);
+
+  return () => {
+    fica('normal', 0); // acorda, se estava dormindo
+    falaDica();
+  };
 }

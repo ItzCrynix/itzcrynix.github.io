@@ -16,7 +16,18 @@ const janelas = [...document.querySelectorAll('.janela')];
 
 // ---- janelas ----
 let topo = 1;
-const foca = j => j.style.zIndex = ++topo;
+let focada;
+function foca(j) {
+  j.style.zIndex = ++topo;
+  comentaTroca();
+}
+
+function comentaTroca() {
+  const j = naFrente();
+  if (j === focada) return;
+  focada = j;
+  if (j?.offsetWidth !== mesa.clientWidth) falaDica(); // em tela cheia, no celular, ela está escondida atrás
+}
 
 function move(j, x, y) {
   j.style.left = Math.max(0, Math.min(x, mesa.clientWidth - j.offsetWidth)) + 'px';
@@ -69,7 +80,10 @@ for (const j of janelas) {
     som.fecha();
     j.close();
   };
-  j.onclose = atualizaBarra;
+  j.onclose = () => {
+    atualizaBarra();
+    comentaTroca();
+  };
   j.addEventListener('pointerdown', () => foca(j));
 
   const b = atalho(j);
@@ -125,7 +139,7 @@ for (const b of botoesTema) {
   pintaTela(b.firstChild.getContext('2d'), paredes(TELAS[b.dataset.tema]), cor(b));
   b.onclick = () => {
     aplicaTema(b.dataset.tema);
-    som.vence();
+    som.tema();
   };
 }
 
@@ -159,18 +173,40 @@ montaSom($('som'));
 const tocaTema = montaMusica($('tocador'), $('faixas'), $('som'));
 montaSpaceInvaders($('invasores'), tocaTema);
 
-montaMascote($('dica'), $('fala'), $('fala-leitor'), [
-  'Os programas ficam no menu Iniciar.',
-  'No 100 Chance, bater na parede também gasta passo.',
-  'Morrer faz parte. As alavancas continuam puxadas.',
-  'Suba uma escada no labirinto e veja o sistema mudar de cor.',
-  'Troque a cor do sistema em aparência.',
-  'O brainfuck fica na pasta projetos. Escreva seu próprio programa.',
-  'Clique no labirinto do fundo. Ele é mole.',
-  'A música do Space Invaders foi o Cainan que fez.',
-  'As janelas arrastam pela barra de título.',
-  'A lixeira guarda projetos de 2021.',
-]);
+// Sem janela aberta, a caveira fala de coisas gerais; com alguma, só da que está na frente.
+const DICAS = {
+  geral: [
+    'Os programas ficam no menu Iniciar.',
+    'Clique no labirinto do fundo. Ele é mole.',
+    'Eu vim de um jogo em assembly. É sério.',
+    'As janelas arrastam pela barra de título.',
+    'O botão Som cala tudo. Até eu.',
+  ],
+  'leia-me': ['Esse é o Cainan, o dono disto tudo.', 'Quer ver os jogos? Clique em Ver projetos.'],
+  'cem-chance': [
+    'Bater na parede também gasta passo.',
+    'Morrer faz parte. As alavancas continuam puxadas.',
+    'Suba uma escada e veja o sistema mudar de cor.',
+    'Junte dinheiro. O coelho vende coisas boas.',
+  ],
+  'block-destroyer': ['O lado da raquete em que a bola bate decide para onde ela vai.', 'Quanto mais difícil, mais blocos.'],
+  'space-invaders': [
+    'Só dá para ter um tiro no ar. Mire bem.',
+    'Cada alien que cai deixa os outros mais rápidos.',
+    'A música foi o Cainan que fez.',
+    'Não deixe eles chegarem perto do chão.',
+  ],
+  plantador: ['O ogro só anda quando você anda.', 'Plantar não gasta passo. Plante em todo lugar!', 'Na fase 3 aparece outro ogro.'],
+  brainfuck: ['São só oito comandos: > < + - . , [ ]', 'Mude o programa e clique em Executar.'],
+  'astronômica': ['Pode colocar quantos dígitos quiser.', 'O original em C soma dígito por dígito.'],
+  projetos: ['Os jogos abrem aqui mesmo. O resto fica no GitHub.', 'Tem projeto em Go, C, Java, Python e assembly.'],
+  contato: ['Manda um oi! Ele responde.', 'Leve o botão para o seu site.'],
+  'música': ['Se você parar a música, ela continua parada na próxima visita.', 'A primeira faixa é do Cainan.'],
+  'aparência': ['Cada cor é um nível do 100 Chance.', 'Eu gosto do vermelho.'],
+  lixeira: ['Ninguém joga projeto fora de verdade.', 'Coisa antiga, de 2021 e 2022.'],
+};
+const naFrente = () => janelas.filter(j => j.open).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
+const falaDica = montaMascote($('dica'), $('fala'), $('fala-leitor'), () => DICAS[naFrente()?.id ?? 'geral']);
 
 const acertaRelogio = () => $('relogio').textContent = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
 acertaRelogio();
@@ -178,5 +214,3 @@ setInterval(acertaRelogio, 5000);
 
 // ---- início ----
 aplicaTema('lab1');
-for (const j of janelas) if (j.open) move(j, ...j.dataset.pos.split(','));
-atualizaBarra();
