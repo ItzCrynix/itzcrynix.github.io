@@ -66,7 +66,11 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 @keyframes chega { from { transform: translateX(260px); } }
 #música { width: 560px; }
 #leia-me { width: 680px; }
-#leia-me img { float: right; width: 46%; height: auto; margin: 0 0 8px 16px; border: 3px solid var(--tinta); }
+#leia-me img { width: 100%; height: auto; border: 3px solid var(--tinta); }
+@media (min-width: 641px) {
+  #leia-me .corpo { grid-template-columns: 1fr 46%; align-content: start; column-gap: 16px; }
+  #leia-me img { grid-area: 1 / 2 / span 6; }
+}
 #faixas { display: grid; gap: 4px; }
 #faixas button { text-align: left; }
 #faixas [aria-current=true] { background: var(--titulo); color: #000; }
