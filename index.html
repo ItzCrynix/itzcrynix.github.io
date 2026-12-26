@@ -20,18 +20,6 @@
     <button id="dica" aria-label="Pedir uma dica à caveira"><canvas width="16" height="16"></canvas></button>
   </aside>
 
-  <section id="tocador" class="caixa" aria-label="Tocando agora" hidden>
-    <iframe title="Player do YouTube" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <div><span></span><button class="fecha" aria-label="Fechar o player">x</button></div>
-    <div><time>0:00</time><input type="range" min="0" max="1" step="any" value="0" aria-label="Posição na música"><time>-0:00</time></div>
-    <div>
-      <button class="volta" aria-label="Música anterior"><svg viewBox="0 0 12 10"><path d="M0 1h1v8H0zM1 2h1v6H1zM2 3h1v4H2zM3 4h2v2H3zM6 1h1v8H6zM7 2h1v6H7zM8 3h1v4H8zM9 4h2v2H9z"/></svg></button>
-      <button class="toca" aria-label="Tocar"><svg viewBox="0 0 12 10"><path class="tocar" d="M3 1h2v8H3zM5 2h1v6H5zM6 3h1v4H6zM7 4h2v2H7z"/><path class="pausar" d="M3 1h2v8H3zM7 1h2v8H7z"/></svg></button>
-      <button class="avanca" aria-label="Próxima música"><svg viewBox="0 0 12 10"><path d="M0 1h1v8H0zM1 2h1v6H1zM2 3h1v4H2zM3 4h2v2H3zM6 1h1v8H6zM7 2h1v6H7zM8 3h1v4H8zM9 4h2v2H9z"/></svg></button>
-      <button class="som"></button>
-    </div>
-  </section>
-
   <dialog class="janela" id="leia-me" data-icone="doc" data-pos="140,16"><div class="corpo">
     <h1>Oi, eu sou o Cainan.</h1>
     <p>Desenvolvo back-end, estudo Sistemas de Informação na USP e já trabalhei com Go no iFood.</p>
@@ -173,7 +161,17 @@
 <footer id="barra" class="caixa">
   <button class="botao" id="iniciar" popovertarget="menu"><canvas data-icone="labirinto" width="8" height="8"></canvas>Iniciar</button>
   <div id="abertas"></div>
-  <button class="botao som"></button>
+  <section id="tocador" aria-label="Música de fundo">
+    <iframe title="Player do YouTube" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <button class="volta" aria-label="Música anterior"><svg viewBox="0 0 12 10"><path d="M0 1h1v8H0zM1 2h1v6H1zM2 3h1v4H2zM3 4h2v2H3zM6 1h1v8H6zM7 2h1v6H7zM8 3h1v4H8zM9 4h2v2H9z"/></svg></button>
+    <button class="toca" aria-label="Tocar"><svg viewBox="0 0 12 10"><path class="tocar" d="M3 1h2v8H3zM5 2h1v6H5zM6 3h1v4H6zM7 4h2v2H7z"/><path class="pausar" d="M3 1h2v8H3zM7 1h2v8H7z"/></svg></button>
+    <button class="avanca" aria-label="Próxima música"><svg viewBox="0 0 12 10"><path d="M0 1h1v8H0zM1 2h1v6H1zM2 3h1v4H2zM3 4h2v2H3zM6 1h1v8H6zM7 2h1v6H7zM8 3h1v4H8zM9 4h2v2H9z"/></svg></button>
+    <div>
+      <p><span></span></p>
+      <div><time>0:00</time><input type="range" min="0" max="1" step="any" value="0" aria-label="Posição na música" disabled><time>-0:00</time></div>
+    </div>
+  </section>
+  <button class="botao" id="som"></button>
   <time id="relogio"></time>
 </footer>
 
