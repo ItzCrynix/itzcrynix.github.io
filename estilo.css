@@ -58,11 +58,11 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 
 #cem-chance { width: 360px; } /* 320 de canvas + 40 de moldura */
 #labirinto { width: 100%; }
-#quadra { width: 100%; image-rendering: auto; touch-action: none; }
-#block-destroyer { width: 460px; }
+#quadra, #invasores { width: 100%; image-rendering: auto; touch-action: none; }
+#block-destroyer, #space-invaders { width: 460px; }
 /* o YouTube exige o player visível, com pelo menos 200x200 */
 #tocador { position: absolute; top: 16px; right: 16px; z-index: 9000; width: 226px; box-shadow: 6px 6px 0 #0007; animation: chega .35s steps(6); }
-#tocador iframe { display: block; width: 100%; height: 200px; border: 0; background: #000; }
+#tocador iframe:not([hidden]) { display: block; width: 100%; height: 200px; border: 0; background: #000; }
 #tocador div { display: flex; align-items: center; gap: 4px; padding: 4px; }
 #tocador span { flex: 1; overflow: hidden; font-size: 15.3px; white-space: nowrap; text-overflow: ellipsis; }
 @keyframes chega { from { transform: translateX(260px); } }
@@ -121,7 +121,7 @@ button:not(#dica):active, #icones button:active span { background: #ffd21f; colo
 /* celular em pé ou deitado: uma janela por vez, na tela toda */
 @media (max-width: 560px), (max-height: 480px) {
   .janela { inset: 0 !important; width: auto !important; max-width: none; height: 100%; }
-  #labirinto, #quadra { width: min(100%, (100dvh - 118px) * 4 / 3); margin: 0 auto; } /* 118: barras e bordas */
+  #labirinto, #quadra, #invasores { width: min(100%, (100dvh - 118px) * 4 / 3); margin: 0 auto; } /* 118: barras e bordas */
   #abertas { display: none; }
   #barra .botao { padding-inline: 6px; }
   #relogio { margin-left: auto; }

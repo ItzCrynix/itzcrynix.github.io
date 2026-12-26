@@ -18,6 +18,7 @@ export const ICONES = {
   brainfuck: ['0024428142240000', '0042810081420000'],
   calculadora: ['7e427e566a567e00', '7e427e6a566a7e00'],
   bloco: ['eeeebbbb00181800', 'eeeebbbb00303000', 'eeeebbbb00181800', 'eeeebbbb000c0c00'],
+  invasor: ['183c7edbff245aa5', '183c7edbff5a8142'],
   nota: ['3f3f21212167e742', '003f3f212167e742'],
 };
 
