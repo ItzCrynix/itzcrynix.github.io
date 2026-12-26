@@ -9,6 +9,7 @@ export function proximaCelula(livre, de, veio) {
   const saidas = [de - LARGURA, de + LARGURA, de - 1, de + 1].filter(c => livre.has(c) && c !== veio);
   return saidas.length ? saidas[Math.floor(Math.random() * saidas.length)] : veio;
 }
+export const paredes = tela => tela.map(v => v % 128 < 13 ? v : 0); // abaixo de 13 é parede
 export function corredores(tela) {
   const livre = new Set([...Array(LARGURA * ALTURA).keys()].filter(i => tela[i] % 128 === 0));
   for (const c of livre) if (proximaCelula(livre, c) === undefined) livre.delete(c); // o nível 4 tem uma célula fechada
@@ -51,7 +52,7 @@ export function montaFundo(canvas) {
   }
 
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
-    if (document.hidden || !canvas.offsetWidth) return; // aba escondida ou tema sem labirinto
+    if (document.hidden ) return;
     for (const f of fagulhas) {
       f.andou += PASSO;
       if (f.andou < 8) continue;
@@ -61,9 +62,8 @@ export function montaFundo(canvas) {
   }, 80);
 
   return (tela, cor) => {
-    const paredes = tela.map(v => v % 128 < 13 ? v : 0); // abaixo de 13 é parede
-    pintaTela(labirinto, paredes, cor);
-    livre = corredores(paredes);
+    pintaTela(labirinto, paredes(tela), cor);
+    livre = corredores(paredes(tela));
     const celulas = [...livre];
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) fagulhas = Array.from({length: FAGULHAS}, (_, i) => {
       const de = celulas[Math.floor((i + Math.random()) / FAGULHAS * celulas.length)]; // espalhadas de cima a baixo

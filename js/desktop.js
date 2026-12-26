@@ -1,11 +1,11 @@
-import {ICONES, pintaSprite} from './sprites.js';
+import {ICONES, pintaSprite, pintaTela} from './sprites.js';
 import {TELAS} from './telas.js';
 import {brainfuck} from './brainfuck.js';
 import {montaCemChance} from './cem-chance.js';
 import {montaBlockDestroyer} from './block-destroyer.js';
 import {montaSpaceInvaders} from './space-invaders.js';
 import {montaMascote} from './mascote.js';
-import {montaFundo} from './fundo.js';
+import {montaFundo, paredes} from './fundo.js';
 import {montaAreia} from './areia.js';
 import {montaSom, som} from './som.js';
 import {montaMusica} from './musica.js';
@@ -110,24 +110,27 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   pintaIcones();
 }, 500);
 
+const cor = el => getComputedStyle(el).getPropertyValue('--titulo');
+const botoesTema = $('temas').querySelectorAll('button');
+
 function aplicaTema(tema) {
   document.body.dataset.tema = tema;
-  const cor = getComputedStyle(document.body).getPropertyValue('--titulo');
-  corIcones = tema === 'laranja' ? '#ffb45c' : cor;
+  corIcones = cor(document.body);
   pintaIcones();
-  if (tema !== 'laranja') pintaFundo(TELAS[tema], cor);
+  pintaFundo(TELAS[tema], corIcones);
+  for (const b of botoesTema) b.ariaPressed = b.dataset.tema === tema;
 }
 
-$('temas').onclick = e => {
-  if (!e.target.value) return;
-  aplicaTema(e.target.value);
-  som.vence();
-};
+for (const b of botoesTema) {
+  pintaTela(b.firstChild.getContext('2d'), paredes(TELAS[b.dataset.tema]), cor(b));
+  b.onclick = () => {
+    aplicaTema(b.dataset.tema);
+    som.vence();
+  };
+}
 
 // ---- jogos ----
-montaCemChance($('labirinto'), $('labirinto-controles'), nivel => {
-  if (document.body.dataset.tema !== 'laranja') aplicaTema('lab' + nivel); // o sistema muda de cor junto com o nível
-});
+montaCemChance($('labirinto'), $('labirinto-controles'), nivel => aplicaTema('lab' + nivel)); // o sistema muda de cor junto com o nível
 
 montaBlockDestroyer($('quadra'), $('dificuldades'), $('placar'));
 

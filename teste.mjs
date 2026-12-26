@@ -4,7 +4,7 @@ import {novoJogo, tecla} from './js/cem-chance.js';
 import {novaPartida, tick} from './js/block-destroyer.js';
 import * as invasores from './js/space-invaders.js';
 import {novaAreia} from './js/areia.js';
-import {corredores, proximaCelula} from './js/fundo.js';
+import {corredores, paredes, proximaCelula} from './js/fundo.js';
 import {TELAS} from './js/telas.js';
 
 // brainfuck
@@ -125,7 +125,7 @@ for (const dificuldade of [0, 1, 2]) {
 
 // fagulhas do fundo: em todo nível andam uma célula por vez, sem atravessar parede
 for (const nivel of ['lab1', 'lab2', 'lab3', 'lab4']) {
-  const livre = corredores(TELAS[nivel].map(v => v % 128 < 13 ? v : 0));
+  const livre = corredores(paredes(TELAS[nivel]));
   for (const inicio of livre) {
     let de, para = inicio;
     for (let i = 0; i < 50; i++) {

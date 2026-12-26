@@ -30,6 +30,7 @@ node teste.mjs
 - `js/fundo.js`: labirinto do papel de parede e as fagulhas que andam nele
 - `js/areia.js`: o ouro que cai na mesa
 - `js/musica.js`: player de fundo; a lista de músicas fica no começo do arquivo
+- `audio/`: a música e os efeitos do Space Invaders, feitos por mim
 - os outros arquivos em `js/`: um por programa
 
 A fonte VT323 usa a licença SIL OFL, incluída em `fontes/`. A NoitaPixel é do jogo Noita, © 2020 Nolla Games, copiada da [wiki da comunidade](https://noita.wiki.gg/wiki/Modding:_Useful_Tools).
