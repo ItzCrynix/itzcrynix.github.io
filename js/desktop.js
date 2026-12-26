@@ -72,10 +72,23 @@ for (const j of janelas) {
   j.onclose = atualizaBarra;
   j.addEventListener('pointerdown', () => foca(j));
 
-  $('menu').append(atalho(j));
+  const b = atalho(j);
+  if (j.id === 'projetos') { // no menu ele é uma pasta, que abre ao lado
+    b.setAttribute('popovertarget', 'submenu');
+    b.onclick = som.clica;
+  }
+  $(j.dataset.menu ?? 'menu').append(b);
 }
 $('icones').append(atalho($('leia-me')));
-$('menu').onclick = () => $('menu').hidePopover();
+
+// o submenu junta os programas, os links do GitHub e a janela com a lista toda
+$('submenu').append(...[...$('repositorios').querySelectorAll('li > a')].map(a => {
+  const link = a.cloneNode();
+  link.innerHTML = `<canvas data-icone="doc" width="8" height="8"></canvas><span>${a.textContent}</span>`;
+  return link;
+}), atalho($('projetos')));
+$('submenu').lastElementChild.lastElementChild.textContent = 'ver todos';
+$('menu').onclick = e => e.target.closest('[popovertarget]') || $('menu').hidePopover();
 $('iniciar').onclick = som.clica;
 for (const b of document.querySelectorAll('[data-abre]')) b.onclick = () => abre($(b.dataset.abre));
 
@@ -148,7 +161,7 @@ montaMascote($('dica'), $('fala'), $('fala-leitor'), [
   'Morrer faz parte. As alavancas continuam puxadas.',
   'Suba uma escada no labirinto e veja o sistema mudar de cor.',
   'Troque a cor do sistema em aparência.',
-  'Escreva seu próprio programa no brainfuck.',
+  'O brainfuck fica na pasta projetos. Escreva seu próprio programa.',
   'Clique na mesa e segure. É ouro de verdade.',
   'A música do Space Invaders foi o Cainan que fez.',
   'As janelas arrastam pela barra de título.',
