@@ -21,7 +21,7 @@ canvas { display: block; image-rendering: pixelated; }
 .caixa, .botao, .janela { background: var(--papel); border: 3px solid var(--tinta); }
 .botao { padding: 3px 12px; }
 
-#mesa { position: fixed; inset: 0 0 42px; background: #000; touch-action: none; /* o dedo derrama ouro em vez de puxar a página */ }
+#mesa { position: fixed; inset: 0 0 42px; background: #000; touch-action: none; /* o dedo solta gotas em vez de puxar a página */ }
 #fundo { position: absolute; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
 #icones { position: absolute; left: 14px; top: 14px; }
@@ -86,8 +86,6 @@ output { display: block; min-height: 38px; white-space: pre-wrap; overflow-wrap:
 #abertas button { white-space: nowrap; }
 #som { white-space: nowrap; }
 #relogio { align-self: center; padding: 0 6px; }
-
-#areia { position: absolute; inset: 0; pointer-events: none; }
 
 #mascote { position: absolute; right: 20px; bottom: 6px; display: flex; align-items: flex-end; gap: 12px; }
 #fala { max-width: 230px; min-height: 43px; margin-bottom: 34px; padding: 8px 10px; }

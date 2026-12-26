@@ -3,9 +3,6 @@ import {brainfuck} from './js/brainfuck.js';
 import {novoJogo, tecla} from './js/cem-chance.js';
 import {novaPartida, tick} from './js/block-destroyer.js';
 import * as invasores from './js/space-invaders.js';
-import {novaAreia} from './js/areia.js';
-import {corredores, paredes, proximaCelula} from './js/fundo.js';
-import {TELAS} from './js/telas.js';
 
 // brainfuck
 assert.equal(brainfuck('++++++[>++++++++<-]>.+.+.'), '012');
@@ -105,34 +102,6 @@ for (const dificuldade of [0, 1, 2]) {
     while (!f.fim) invasores.tick(f, 0, false);
     assert.equal(f.fim, 'perdeu');
     assert.equal(f.vidas === 0, vidas === 1);
-  }
-}
-
-// areia: cai, empilha sem sobrepor e para
-{
-  const areia = novaAreia(20, 30, 100);
-  for (let i = 0; i < 150; i++) {
-    areia.poe(10, 0);
-    areia.passo();
-  }
-  let passos = 0;
-  while (areia.passo()) assert.ok(++passos < 1000, 'a areia não para');
-  const {graos} = areia;
-  assert.equal(graos.length, 100); // o excesso sai pelos grãos mais antigos
-  assert.equal(new Set(graos.map(g => g.x + ',' + g.y)).size, 100);
-  assert.ok(graos.every(g => g.x >= 0 && g.x < 20 && g.y >= 0 && g.y < 30));
-}
-
-// fagulhas do fundo: em todo nível andam uma célula por vez, sem atravessar parede
-for (const nivel of ['lab1', 'lab2', 'lab3', 'lab4']) {
-  const livre = corredores(paredes(TELAS[nivel]));
-  for (const inicio of livre) {
-    let de, para = inicio;
-    for (let i = 0; i < 50; i++) {
-      const prox = proximaCelula(livre, para, de);
-      assert.ok(livre.has(prox) && [1, 40].includes(Math.abs(prox - para)));
-      [de, para] = [para, prox];
-    }
   }
 }
 

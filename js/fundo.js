@@ -1,74 +1,127 @@
 import {pintaTela} from './sprites.js';
+import {som} from './som.js';
 
-// Papel de parede: o labirinto do nível, com fagulhas que andam pelos corredores e iluminam as paredes.
-const LARGURA = 40, ALTURA = 27; // em células de 8px, sem as 3 linhas do placar
-const FAGULHAS = 5, PASSO = 2; // pixels por quadro
+// Papel de parede: o labirinto do nível, entortado por um shader. Clicar nele solta uma gota, que empurra as paredes em círculo.
+const LARGURA = 320, ALTURA = 216; // do labirinto, sem as 3 linhas do placar
+const GOTAS = 8, INTERVALO = 140; // ms entre gotas ao arrastar
 
-// Segue em frente ou vira ao acaso; só dá meia-volta em beco sem saída.
-export function proximaCelula(livre, de, veio) {
-  const saidas = [de - LARGURA, de + LARGURA, de - 1, de + 1].filter(c => livre.has(c) && c !== veio);
-  return saidas.length ? saidas[Math.floor(Math.random() * saidas.length)] : veio;
-}
 export const paredes = tela => tela.map(v => v % 128 < 13 ? v : 0); // abaixo de 13 é parede
-export function corredores(tela) {
-  const livre = new Set([...Array(LARGURA * ALTURA).keys()].filter(i => tela[i] % 128 === 0));
-  for (const c of livre) if (proximaCelula(livre, c) === undefined) livre.delete(c); // o nível 4 tem uma célula fechada
-  return livre;
+
+const VERTICE = `
+attribute vec2 canto;
+varying vec2 lugar;
+void main() {
+  lugar = vec2(canto.x + 1., 1. - canto.y) / 2.;
+  gl_Position = vec4(canto, 0., 1.);
+}`;
+const FRAGMENTO = `
+precision highp float;
+varying vec2 lugar;
+uniform sampler2D labirinto;
+uniform float tempo, forca;
+uniform vec3 gotas[${GOTAS}]; // x, y e idade em segundos
+void main() {
+  vec2 tamanho = vec2(${LARGURA}, ${ALTURA}), p = lugar * tamanho;
+  vec2 desvio = 3.4 * vec2(
+    sin(p.y * .045 + tempo * .8) + .6 * sin(p.y * .1 + p.x * .02 - tempo * 1.1),
+    sin(p.x * .04 + tempo * .6) + .6 * sin(p.x * .085 - p.y * .03 + tempo));
+  for (int i = 0; i < ${GOTAS}; i++) {
+    vec2 raio = p - gotas[i].xy;
+    float longe = length(raio), frente = longe - gotas[i].z * 95.;
+    desvio += raio / max(longe, 1.) * sin(frente * .2) * exp(-frente * frente / 420. - gotas[i].z * 1.4) * 8.;
+  }
+  gl_FragColor = vec4(texture2D(labirinto, (p + desvio * forca) / tamanho).rgb * .42, 1.);
+}`;
+
+function preparaGL(gl) {
+  const programa = gl.createProgram();
+  for (const [tipo, fonte] of [[gl.VERTEX_SHADER, VERTICE], [gl.FRAGMENT_SHADER, FRAGMENTO]]) {
+    const shader = gl.createShader(tipo);
+    gl.shaderSource(shader, fonte);
+    gl.compileShader(shader);
+    gl.attachShader(programa, shader);
+  }
+  gl.linkProgram(programa);
+  gl.useProgram(programa);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); // um triângulo que cobre tudo
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(gl.getAttribLocation(programa, 'canto'), 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const [nome, valor] of [['MIN_FILTER', 'NEAREST'], ['MAG_FILTER', 'NEAREST'], ['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE']]) {
+    gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + nome], gl[valor]);
+  }
+  return nome => gl.getUniformLocation(programa, nome);
 }
 
-export function montaFundo(canvas) {
-  const [labirinto, luz] = [0, 1].map(() => Object.assign(document.createElement('canvas'), {width: canvas.width, height: canvas.height}).getContext('2d'));
-  const ctx = canvas.getContext('2d');
-  let livre, fagulhas = [];
+export function montaFundo(canvas, mesa) {
+  const imagem = Object.assign(document.createElement('canvas'), {width: LARGURA, height: ALTURA}).getContext('2d');
+  // sem placa de vídeo, o shader travaria o site: melhor um labirinto reto
+  const gl = canvas.getContext('webgl', {antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true});
+  const parado = !gl || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gotas = Array.from({length: GOTAS}, () => ({x: 0, y: 0, nasceu: -1e6}));
+  let uniforme, proxima = 0, antes = 0;
 
-  function pinta() {
-    ctx.globalAlpha = .35;
-    ctx.fillStyle = '#000';
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(labirinto.canvas, 0, 0);
-    ctx.globalAlpha = 1;
-    luz.globalCompositeOperation = 'source-over';
-    luz.clearRect(0, 0, canvas.width, canvas.height);
-    const pontos = fagulhas.map(f => [f.de, f.para].map(c => [c % LARGURA * 8 + 4, (c / LARGURA | 0) * 8 + 4]))
-      .map(([a, b], i) => a.map((v, eixo) => v + (b[eixo] - v) * fagulhas[i].andou / 8));
-    for (const [x, y] of pontos) {
-      const raio = 40 + Math.random() * 6; // tremula como tocha
-      const brilho = luz.createRadialGradient(x, y, 0, x, y, raio);
-      brilho.addColorStop(0, '#000c');
-      brilho.addColorStop(1, '#0000');
-      luz.fillStyle = brilho;
-      luz.fillRect(x - raio, y - raio, raio * 2, raio * 2);
+  function pinta(agora) {
+    gl.uniform1f(uniforme('tempo'), agora / 1000);
+    gl.uniform1f(uniforme('forca'), parado ? 0 : 1);
+    gl.uniform3fv(uniforme('gotas'), gotas.flatMap(g => [g.x, g.y, Math.min((agora - g.nasceu) / 1000, 50)]));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function mostra() {
+    if (!gl) {
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.globalAlpha = .42;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return ctx.drawImage(imagem.canvas, 0, 0, canvas.width, canvas.height);
     }
-    luz.globalCompositeOperation = 'source-in'; // a luz só aparece onde há labirinto
-    luz.drawImage(labirinto.canvas, 0, 0);
-    ctx.drawImage(luz.canvas, 0, 0);
-    for (const [x, y] of pontos) {
-      ctx.fillStyle = '#d99a1c';
-      ctx.fillRect(x - 2, y - 1, 4, 2);
-      ctx.fillRect(x - 1, y - 2, 2, 4);
-      ctx.fillStyle = '#ffe08a';
-      ctx.fillRect(x - 1, y - 1, 2, 2);
-    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imagem.canvas);
+    pinta(performance.now());
   }
 
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
-    if (document.hidden ) return;
-    for (const f of fagulhas) {
-      f.andou += PASSO;
-      if (f.andou < 8) continue;
-      Object.assign(f, {de: f.para, para: proximaCelula(livre, f.para, f.de), andou: 0});
-    }
-    pinta();
-  }, 80);
+  if (gl) {
+    uniforme = preparaGL(gl);
+    // o celular pode descartar o WebGL de uma aba em segundo plano
+    canvas.addEventListener('webglcontextlost', e => e.preventDefault());
+    canvas.addEventListener('webglcontextrestored', () => {
+      uniforme = preparaGL(gl);
+      mostra();
+    });
+  }
+
+  if (!parado) {
+    const anima = agora => {
+      requestAnimationFrame(anima);
+      if (agora - antes < 30) return; // uns 30 quadros por segundo bastam
+      antes = agora;
+      pinta(agora);
+    };
+    requestAnimationFrame(anima);
+
+    const pinga = e => {
+      const agora = performance.now();
+      const escala = Math.max(canvas.clientWidth / LARGURA, canvas.clientHeight / ALTURA); // o object-fit: cover do CSS
+      gotas[proxima++ % GOTAS] = {
+        x: (e.clientX - canvas.clientWidth / 2) / escala + LARGURA / 2,
+        y: (e.clientY - canvas.clientHeight / 2) / escala + ALTURA / 2,
+        nasceu: agora,
+      };
+      som.gota();
+      return agora;
+    };
+    let ultima = null; // null: ninguém está arrastando
+    mesa.addEventListener('pointerdown', e => {
+      if (e.target === mesa) ultima = pinga(e); // só no papel de parede
+    });
+    addEventListener('pointermove', e => {
+      if (ultima !== null && performance.now() - ultima > INTERVALO) ultima = pinga(e);
+    });
+    for (const fim of ['pointerup', 'pointercancel']) addEventListener(fim, () => ultima = null);
+  }
 
   return (tela, cor) => {
-    pintaTela(labirinto, paredes(tela), cor);
-    livre = corredores(paredes(tela));
-    const celulas = [...livre];
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) fagulhas = Array.from({length: FAGULHAS}, (_, i) => {
-      const de = celulas[Math.floor((i + Math.random()) / FAGULHAS * celulas.length)]; // espalhadas de cima a baixo
-      return {de, para: proximaCelula(livre, de), andou: 0};
-    });
-    pinta();
+    pintaTela(imagem, paredes(tela), cor);
+    mostra();
   };
 }

@@ -65,6 +65,7 @@ export const som = {
   clica: () => nota(520, {ate: 240, t: 0.06}),
   abre: () => { escala([440, 660, 880, 1320], 0.045, {tipo: 'triangle', t: 0.16}); ruido(2400, {t: 0.25, vol: 0.2}); },
   fecha: () => escala([660, 440, 294], 0.045, {tipo: 'triangle', t: 0.12}),
+  gota: () => nota(varia(480, 620), {ate: 1250, tipo: 'sine', t: 0.07, vol: 0.22}),
   ouro: () => nota(varia(1500, 2300), {tipo: 'triangle', t: 0.09, vol: 0.2}),
   // caveira
   fala: () => nota(varia(260, 420), {t: 0.05, vol: 0.16}),
