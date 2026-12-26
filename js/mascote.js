@@ -24,6 +24,7 @@ const CORES = {'#': '#fff', r: '#f00', _: '#000'};
 
 const QUADRO = 120; // ms por quadro
 const LETRA = 22; // ms por letra da fala
+const LEITURA = 4000 / QUADRO; // o balão some 4 s depois da última letra
 const SONO = 25000 / QUADRO; // dorme depois de 25 s sem ninguém mexer com ela
 
 // `dicas` devolve a lista do momento
@@ -40,6 +41,7 @@ export function montaMascote(botao, balao, leitor, dicas) {
 
   function diz(frase) {
     texto = frase;
+    ultima = quadro;
     ditas = semMovimento.matches ? frase.length : 0;
     pintaFala();
     leitor.textContent = frase; // o leitor de tela recebe a frase inteira, não letra por letra
@@ -78,6 +80,7 @@ export function montaMascote(botao, balao, leitor, dicas) {
 
   function avanca() {
     quadro++;
+    if (texto && quadro - ultima > LEITURA) diz('');
     if (humor !== 'dormindo' && quadro > ate) humor = 'normal';
     if (humor === 'normal' && quadro - ultima > SONO) {
       humor = 'dormindo';
