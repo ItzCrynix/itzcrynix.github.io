@@ -16,7 +16,7 @@ export function novaPartida(dificuldade) {
     fim: '', direcao: 0, x: (LARGURA - RAQUETE.largura) / 2,
     bola: {x: LARGURA / 2, y: ALTURA / 2, vx: sorteia(), vy: 0.7},
     blocos: Array.from({length: colunas * linhas}, (_, i) => ({
-      x: i % colunas * l, y: Math.floor(i / colunas) * a, l, a, cor: `hsl(${Math.random() * 360} 75% 55%)`,
+      x: i % colunas * l, y: Math.floor(i / colunas) * a, l, a, cor: `rgb(${[0, 0, 0].map(() => Math.floor(Math.random() * 255))})`,
     })),
   };
 }
@@ -50,15 +50,35 @@ export function tick(p) {
   if (!p.blocos.length) p.fim = 'venceu';
 }
 
-export function montaBlockDestroyer(canvas, menu, placar) {
-  const ctx = canvas.getContext('2d'), logo = new Image();
-  let p, antes, quadro;
-  logo.onload = () => p || ctx.drawImage(logo, (LARGURA - logo.width) / 2, (ALTURA - logo.height) / 2);
-  logo.src = 'img/block-destroyer.png';
+// O menu do original: tudo dentro da tela, com a dificuldade no canto.
+const JOGAR = {y: 320, texto: 'Jogar'}, SAIR = {y: 360, texto: 'Sair'};
+const DIRECAO = {a: -1, arrowleft: -1, d: 1, arrowright: 1};
 
-  function pinta() {
+export function montaBlockDestroyer(canvas) {
+  const ctx = canvas.getContext('2d');
+  const imagem = nome => Object.assign(new Image(), {src: `img/${nome}.png`, onload: () => p || pintaMenu()});
+  let p = null, atual = 0, antes; // p: a partida, ou null no menu
+  const logo = imagem('block-destroyer'), dificuldades = ['facil', 'normal', 'dificil'].map(imagem);
+
+  function limpa() {
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, LARGURA, ALTURA);
+  }
+
+  function pintaMenu() {
+    limpa();
+    ctx.drawImage(logo, (LARGURA - logo.width) / 2, ALTURA / 3 - logo.height / 2);
+    ctx.fillStyle = '#00f';
+    ctx.font = '27px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const {y, texto} of [JOGAR, SAIR]) ctx.fillText(texto, LARGURA / 2, y);
+    const img = dificuldades[atual];
+    ctx.drawImage(img, LARGURA - img.width, ALTURA - img.height);
+  }
+
+  function pinta() {
+    limpa();
     for (const k of p.blocos) {
       ctx.fillStyle = k.cor;
       ctx.fillRect(k.x, k.y, k.l, k.a);
@@ -70,40 +90,59 @@ export function montaBlockDestroyer(canvas, menu, placar) {
     ctx.fill();
   }
 
+  function volta() {
+    p = null;
+    pintaMenu();
+  }
+
   function anima(agora) {
-    if (!canvas.offsetParent) return; // janela fechada
+    if (!canvas.offsetParent) return volta(); // janela fechada
     const ticks = Math.floor((agora - antes) * TICKS_POR_MS);
     antes += ticks / TICKS_POR_MS;
     // no máximo 100 ms por quadro: quem volta de outra aba não perde a bola
     const blocos = p.blocos.length, descia = p.bola.vy > 0;
     for (let i = 0; i < Math.min(ticks, 36) && !p.fim; i++) tick(p);
+    if (p.fim) {
+      (p.fim === 'venceu' ? som.vence : som.morre)();
+      return volta();
+    }
     pinta();
-    if (p.fim) (p.fim === 'venceu' ? som.vence : som.morre)();
-    else if (p.blocos.length < blocos) som.quebra();
+    if (p.blocos.length < blocos) som.quebra();
     else if (descia && p.bola.vy < 0) som.bate();
-    if (p.fim) placar.textContent = p.fim === 'venceu' ? 'Você quebrou tudo!' : 'A bola caiu. Escolha a dificuldade para tentar de novo.';
-    else quadro = requestAnimationFrame(anima);
+    requestAnimationFrame(anima);
   }
 
-  menu.onclick = e => {
-    const botao = e.target.closest('button');
-    if (!botao) return;
-    p = novaPartida(+botao.value);
+  function joga() {
+    p = novaPartida(atual);
     antes = performance.now();
-    placar.textContent = 'Mexa com A e D, setas, mouse ou dedo.';
-    canvas.focus();
-    cancelAnimationFrame(quadro);
-    quadro = requestAnimationFrame(anima);
-  };
+    som.clica();
+    requestAnimationFrame(anima);
+  }
+  function trocaDificuldade(passo) {
+    atual = (atual + passo + 3) % 3;
+    som.clica();
+    pintaMenu();
+  }
 
-  const DIRECAO = {a: -1, arrowleft: -1, d: 1, arrowright: 1};
   canvas.onkeydown = canvas.onkeyup = e => {
-    const d = DIRECAO[e.key.toLowerCase()];
-    if (!d || !p) return;
+    const d = DIRECAO[e.key.toLowerCase()], desce = e.type === 'keydown';
+    if (!p && desce && e.key === 'Enter') return joga();
+    if (!d) return;
     e.preventDefault();
-    if (e.type === 'keydown') p.direcao = d;
+    if (!p) return desce && e.key.startsWith('Arrow') && trocaDificuldade(d);
+    if (desce) p.direcao = d;
     else if (p.direcao === d) p.direcao = 0;
   };
   canvas.onblur = () => p && (p.direcao = 0);
-  canvas.onpointermove = e => p && moveRaquete(p, e.offsetX / canvas.clientWidth * LARGURA - RAQUETE.largura / 2);
+
+  const lugar = e => [e.offsetX / canvas.clientWidth * LARGURA, e.offsetY / canvas.clientHeight * ALTURA];
+  canvas.onclick = e => {
+    if (p) return;
+    const [x, y] = lugar(e), em = item => Math.abs(x - LARGURA / 2) < 60 && Math.abs(y - item.y) < 20;
+    if (em(JOGAR)) joga();
+    else if (em(SAIR)) canvas.closest('.janela').querySelector('header button').click();
+    else if (x > LARGURA - 128 && y > ALTURA - 64) trocaDificuldade(1); // no celular não há setas
+  };
+  // o original é só no teclado; o dedo é para o celular
+  canvas.onpointermove = e => p && e.pointerType !== 'mouse' && moveRaquete(p, lugar(e)[0] - RAQUETE.largura / 2);
 }
