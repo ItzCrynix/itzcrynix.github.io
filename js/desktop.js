@@ -6,7 +6,6 @@ import {montaBlockDestroyer} from './block-destroyer.js';
 import {montaSpaceInvaders} from './space-invaders.js';
 import {montaMascote} from './mascote.js';
 import {montaFundo, paredes} from './fundo.js';
-import {montaAreia} from './areia.js';
 import {montaSom, som} from './som.js';
 import {montaMusica} from './musica.js';
 
@@ -95,7 +94,7 @@ for (const b of document.querySelectorAll('[data-abre]')) b.onclick = () => abre
 addEventListener('resize', () => janelas.filter(j => j.open).forEach(j => move(j, j.offsetLeft, j.offsetTop)));
 
 // ---- aparência ----
-const pintaFundo = montaFundo($('fundo'));
+const pintaFundo = montaFundo($('fundo'), mesa);
 
 let corIcones, quadro = 0;
 function pintaIcones() {
@@ -152,11 +151,10 @@ $('calc-operacoes').onclick = e => {
   $('calc-saida').value = r === true ? 'verdadeiro' : r === false ? 'falso' : r;
 };
 
-// ---- som, música, areia, mascote e relógio ----
+// ---- som, música, mascote e relógio ----
 montaSom($('som'));
 const tocaTema = montaMusica($('tocador'), $('faixas'), $('som'));
 montaSpaceInvaders($('invasores'), tocaTema);
-montaAreia($('areia'), mesa);
 
 montaMascote($('dica'), $('fala'), $('fala-leitor'), [
   'Os programas ficam no menu Iniciar.',
@@ -165,7 +163,7 @@ montaMascote($('dica'), $('fala'), $('fala-leitor'), [
   'Suba uma escada no labirinto e veja o sistema mudar de cor.',
   'Troque a cor do sistema em aparência.',
   'O brainfuck fica na pasta projetos. Escreva seu próprio programa.',
-  'Clique na mesa e segure. É ouro de verdade.',
+  'Clique no labirinto do fundo. Ele é mole.',
   'A música do Space Invaders foi o Cainan que fez.',
   'As janelas arrastam pela barra de título.',
   'A lixeira guarda projetos de 2021.',
