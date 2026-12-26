@@ -121,7 +121,7 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 #dica[data-humor=feliz] canvas { animation: quica .45s ease-in-out infinite; }
 #dica[data-humor=falando] canvas { animation: quica .36s ease-in-out infinite; }
 #dica[data-humor=bravo] canvas { animation: treme .12s linear infinite; }
-#dica[data-humor=dancando] canvas { animation: danca .9s ease-in-out infinite alternate, amolece .45s ease-in-out infinite alternate; }
+#dica[data-humor=dancando] canvas { animation: danca 1.2s ease-in-out infinite; }
 /* semínima e colcheia que sobem da cabeça */
 #dica::before, #dica::after { content: ''; position: absolute; bottom: 100%; left: 8%; width: 24px; height: 24px; background: #ffd21f; mask: var(--nota); opacity: 0; pointer-events: none; }
 #dica::before { --nota: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path d='M4 0h1v7H4zM2 5h2v1H2zM1 6h3v2H1z'/></svg>"); }
@@ -132,8 +132,11 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 :is(button, a):hover > canvas[data-icone] { animation: quica .4s ease-in-out infinite; }
 @keyframes respira { 50% { transform: scale(1.04, .95); } }
 @keyframes quica { 50% { transform: translateY(-5px) scale(.97, 1.04); } }
-@keyframes danca { from { transform: skewX(6deg); } to { transform: skewX(-6deg); } }
-@keyframes amolece { from { scale: 1.03 .96; } to { scale: .98 1.03; } }
+@keyframes danca {
+  0%, 50%, 100% { transform: scale(1.05, .92); }
+  25% { transform: translateY(-4px) rotate(-6deg) scale(.98, 1.03); }
+  75% { transform: translateY(-4px) rotate(6deg) scale(.98, 1.03); }
+}
 @keyframes nota {
   0% { transform: translateY(10px); opacity: 0; }
   20% { transform: translate(4px, 0); opacity: 1; }
