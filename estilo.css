@@ -65,6 +65,8 @@ svg { display: block; width: 24px; height: 20px; margin: auto; fill: currentColo
 #tocador span { flex: 1; font-size: 15.3px; line-height: 1.1; }
 @keyframes chega { from { transform: translateX(260px); } }
 #música { width: 560px; }
+#leia-me { width: 680px; }
+#leia-me img { float: right; width: 46%; height: auto; margin: 0 0 8px 16px; border: 3px solid var(--tinta); }
 #faixas { display: grid; gap: 4px; }
 #faixas button { text-align: left; }
 #faixas [aria-current=true] { background: var(--titulo); color: #000; }
